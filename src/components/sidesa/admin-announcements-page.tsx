@@ -144,12 +144,12 @@ export function AdminAnnouncementsPage() {
   };
 
   return (
-    <div className="py-8 md:py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Kelola Pengumuman</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-900">Kelola Pengumuman</h1>
             <p className="text-gray-500 text-sm mt-1">
               Kelola pengumuman dan informasi kelurahan
             </p>
@@ -215,6 +215,7 @@ export function AdminAnnouncementsPage() {
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
                   placeholder="Isi pengumuman"
                   rows={6}
+                  className="max-h-[200px] overflow-y-auto resize-none"
                 />
               </div>
               <div className="flex items-center gap-2">

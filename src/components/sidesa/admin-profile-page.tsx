@@ -157,8 +157,8 @@ export function AdminProfilePage() {
   }
 
   return (
-    <div className="py-8 md:py-12">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
           <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
@@ -267,7 +267,7 @@ export function AdminProfilePage() {
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   placeholder="Alamat lengkap"
                   rows={2}
-                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500 max-h-[120px] overflow-y-auto resize-none"
                 />
               </div>
               <div className="space-y-4">
@@ -305,7 +305,7 @@ export function AdminProfilePage() {
                   onChange={(e) => setForm({ ...form, vision: e.target.value })}
                   placeholder="Visi kelurahan"
                   rows={3}
-                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500 max-h-[150px] overflow-y-auto resize-none"
                 />
               </div>
               <div className="space-y-2">
@@ -361,7 +361,7 @@ export function AdminProfilePage() {
                 onChange={(e) => setForm({ ...form, history: e.target.value })}
                 placeholder="Sejarah kelurahan"
                 rows={4}
-                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500 max-h-[200px] overflow-y-auto resize-none"
               />
             </div>
 

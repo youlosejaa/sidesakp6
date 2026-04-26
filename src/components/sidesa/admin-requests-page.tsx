@@ -169,8 +169,8 @@ export function AdminRequestsPage() {
   ];
 
   return (
-    <div className="py-8 md:py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Kelola Permohonan</h1>
@@ -327,6 +327,7 @@ export function AdminRequestsPage() {
                                         onChange={(e) => setRejectionReason(e.target.value)}
                                         placeholder="Masukkan alasan penolakan"
                                         rows={3}
+                                        className="max-h-[120px] overflow-y-auto resize-none"
                                       />
                                     </div>
                                   )}
@@ -337,6 +338,7 @@ export function AdminRequestsPage() {
                                       onChange={(e) => setAdminNotes(e.target.value)}
                                       placeholder="Catatan tambahan"
                                       rows={2}
+                                      className="max-h-[100px] overflow-y-auto resize-none"
                                     />
                                   </div>
                                   <Button

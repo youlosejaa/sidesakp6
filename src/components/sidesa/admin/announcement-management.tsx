@@ -500,6 +500,7 @@ export default function AnnouncementManagement() {
                 }
                 placeholder="Isi pengumuman..."
                 rows={6}
+                className="max-h-[200px] overflow-y-auto resize-none"
               />
             </div>
             <div>

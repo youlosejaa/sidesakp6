@@ -131,19 +131,19 @@ export function AdminUsersPage() {
   };
 
   return (
-    <div className="py-8 md:py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Kelola Pengguna</h1>
+            <h1 className="text-xl md:text-2xl font-bold text-gray-900">Kelola Pengguna</h1>
             <p className="text-gray-500 text-sm mt-1">
               Kelola akun pengguna sistem
             </p>
           </div>
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
-              <Button className="bg-amber-600 hover:bg-amber-700 text-white">
+              <Button className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
                 <PlusCircle className="h-4 w-4 mr-2" />
                 Tambah Pengguna
               </Button>

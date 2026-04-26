@@ -129,8 +129,8 @@ export function AdminDashboardPage() {
     : [];
 
   return (
-    <div className="py-8 md:py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div>
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
@@ -142,18 +142,18 @@ export function AdminDashboardPage() {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-8">
           <Card
             className="border-amber-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("admin-requests")}
           >
-            <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
-                <FileText className="h-6 w-6" />
+            <CardContent className="p-3 md:p-5 flex items-center gap-3 md:gap-4">
+              <div className="h-10 w-10 md:h-12 md:w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 shrink-0">
+                <FileText className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm md:text-base">Kelola Permohonan</h3>
-                <p className="text-sm text-gray-500">{stats?.totalRequests || 0} permohonan</p>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-gray-900 text-xs md:text-sm lg:text-base leading-tight">Kelola Permohonan</h3>
+                <p className="text-xs text-gray-500">{stats?.totalRequests || 0} permohonan</p>
               </div>
             </CardContent>
           </Card>
@@ -161,13 +161,13 @@ export function AdminDashboardPage() {
             className="border-blue-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("admin-users")}
           >
-            <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600">
-                <Users className="h-6 w-6" />
+            <CardContent className="p-3 md:p-5 flex items-center gap-3 md:gap-4">
+              <div className="h-10 w-10 md:h-12 md:w-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 shrink-0">
+                <Users className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm md:text-base">Kelola Pengguna</h3>
-                <p className="text-sm text-gray-500">{stats?.totalUsers || 0} pengguna</p>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-gray-900 text-xs md:text-sm lg:text-base leading-tight">Kelola Pengguna</h3>
+                <p className="text-xs text-gray-500">{stats?.totalUsers || 0} pengguna</p>
               </div>
             </CardContent>
           </Card>
@@ -175,13 +175,13 @@ export function AdminDashboardPage() {
             className="border-amber-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("admin-announcements")}
           >
-            <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
-                <Bell className="h-6 w-6" />
+            <CardContent className="p-3 md:p-5 flex items-center gap-3 md:gap-4">
+              <div className="h-10 w-10 md:h-12 md:w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 shrink-0">
+                <Bell className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm md:text-base">Pengumuman</h3>
-                <p className="text-sm text-gray-500">{stats?.totalAnnouncements || 0} pengumuman</p>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-gray-900 text-xs md:text-sm lg:text-base leading-tight">Pengumuman</h3>
+                <p className="text-xs text-gray-500">{stats?.totalAnnouncements || 0} pengumuman</p>
               </div>
             </CardContent>
           </Card>
@@ -189,12 +189,12 @@ export function AdminDashboardPage() {
             className="border-purple-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("admin-profile")}
           >
-            <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
-                <Settings className="h-6 w-6" />
+            <CardContent className="p-3 md:p-5 flex items-center gap-3 md:gap-4">
+              <div className="h-10 w-10 md:h-12 md:w-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 shrink-0">
+                <Settings className="h-5 w-5 md:h-6 md:w-6" />
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-900 text-sm md:text-base">Profil Kelurahan</h3>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-gray-900 text-xs md:text-sm lg:text-base leading-tight">Profil Kelurahan</h3>
                 <p className="text-sm text-gray-500">Edit profil desa</p>
               </div>
             </CardContent>
@@ -202,7 +202,7 @@ export function AdminDashboardPage() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-4 mb-8">
           <Card className="border-amber-100">
             <CardContent className="p-4 text-center">
               <Clock className="h-5 w-5 text-amber-600 mx-auto mb-2" />

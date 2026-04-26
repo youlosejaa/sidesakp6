@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import { useAppStore } from "@/lib/store";
 import { Navbar } from "@/components/sidesa/navbar";
 import { Footer } from "@/components/sidesa/footer";
+import { AdminSidebar, AdminTopBar } from "@/components/sidesa/admin-sidebar";
 import { LandingPage } from "@/components/sidesa/landing-page";
 import { LoginForm } from "@/components/sidesa/login-form";
 import { RegisterForm } from "@/components/sidesa/register-form";
@@ -20,6 +21,14 @@ import { AdminUsersPage } from "@/components/sidesa/admin-users-page";
 import { AdminAnnouncementsPage } from "@/components/sidesa/admin-announcements-page";
 import { AdminProfilePage } from "@/components/sidesa/admin-profile-page";
 
+const ADMIN_PAGES = [
+  "admin-dashboard",
+  "admin-requests",
+  "admin-users",
+  "admin-announcements",
+  "admin-profile",
+];
+
 function PageRouter() {
   const { currentPage } = useAppStore();
   const { data: session, status } = useSession();
@@ -29,7 +38,7 @@ function PageRouter() {
     return (
       <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center">
         <div className="animate-pulse flex flex-col items-center gap-4">
-          <div className="h-12 w-12 bg-green-200 rounded-xl" />
+          <div className="h-12 w-12 bg-amber-200 rounded-xl" />
           <div className="h-4 w-32 bg-gray-200 rounded" />
         </div>
       </div>
@@ -42,32 +51,13 @@ function PageRouter() {
   // Redirect unauthenticated users trying to access protected pages
   if (
     !isLoggedIn &&
-    [
-      "dashboard",
-      "my-requests",
-      "new-request",
-      "request-detail",
-      "admin-dashboard",
-      "admin-requests",
-      "admin-users",
-      "admin-announcements",
-      "admin-profile",
-    ].includes(currentPage)
+    [...ADMIN_PAGES, "dashboard", "my-requests", "new-request", "request-detail"].includes(currentPage)
   ) {
     return <LoginForm />;
   }
 
   // Redirect non-admin users trying to access admin pages
-  if (
-    !isAdmin &&
-    [
-      "admin-dashboard",
-      "admin-requests",
-      "admin-users",
-      "admin-announcements",
-      "admin-profile",
-    ].includes(currentPage)
-  ) {
+  if (!isAdmin && ADMIN_PAGES.includes(currentPage)) {
     return <DashboardPage />;
   }
 
@@ -108,6 +98,28 @@ function PageRouter() {
 }
 
 export default function Home() {
+  const { currentPage } = useAppStore();
+  const { data: session } = useSession();
+  const isAdmin = session?.user?.role === "admin";
+  const isAdminPage = ADMIN_PAGES.includes(currentPage);
+
+  // Admin layout: sidebar + topbar, no regular navbar/footer
+  if (isAdmin && isAdminPage) {
+    return (
+      <div className="min-h-screen bg-gray-50">
+        <AdminSidebar />
+        <AdminTopBar />
+        {/* Main content offset for sidebar on desktop */}
+        <main className="lg:pl-64 pt-14">
+          <div className="p-4 md:p-6 lg:p-8">
+            <PageRouter />
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Public/Citizen layout: navbar + footer
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />

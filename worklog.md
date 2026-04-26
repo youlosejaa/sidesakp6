@@ -1,27 +1,36 @@
 ---
-Task ID: 1-8
-Agent: Main Agent
-Task: Redesign SIDESA with village office photo and batik accents
+Task ID: 1
+Agent: main
+Task: Redesign admin page layout - sidebar navigation, fix textarea overflow, responsive design
 
 Work Log:
-- Generated AI images: kantor-kelurahan.png (hero background) and batik-pattern.png using z-ai image generation
-- Created batik-patterns.tsx component library with: BatikKawungPattern, BatikParangPattern, BatikMegaMendungPattern, BatikDivider, BatikCorner, BatikBorderStrip
-- Rewrote landing-page.tsx with hero section using kantor kelurahan photo background, batik pattern overlays, batik dividers between sections, amber/gold color scheme
-- Rewrote navbar.tsx with amber gradient logo, batik border strip accent at bottom
-- Rewrote footer.tsx with batik border strip at top, amber accent colors
-- Rewrote login-form.tsx and register-form.tsx with amber theme and batik border strips
-- Updated village-profile-page.tsx with amber theme, batik dividers, and batik border strips on cards
-- Updated announcements-page.tsx with amber tabs and card styles
-- Delegated updating 20+ remaining pages to subagent (dashboard, admin pages, citizen pages) - all updated with amber/gold color scheme while keeping green for success indicators
-- All lint checks pass, dev server compiling cleanly
+- Created `AdminSidebar` component (`src/components/sidesa/admin-sidebar.tsx`) with:
+  - Desktop: fixed left sidebar (w-64) with all admin navigation items grouped by category
+  - Mobile: Sheet/drawer from left side
+  - Admin badge, user info, logout button at bottom
+  - Public page links section at bottom
+- Created `AdminTopBar` component for admin pages with:
+  - Mobile hamburger menu to toggle sidebar
+  - Mobile logo
+  - Desktop admin panel indicator
+  - User avatar and name on right
+- Updated `page.tsx` to use different layouts:
+  - Admin users on admin pages: sidebar + topbar layout (no regular navbar/footer)
+  - Public/citizen pages: regular navbar + footer layout
+- Updated `Navbar` to only show public links for admin users (admin links now in sidebar)
+- Fixed all textarea overflow issues:
+  - Announcement management: `max-h-[200px] overflow-y-auto resize-none`
+  - Admin profile page (address, vision, history): same treatment with appropriate max heights
+  - Admin requests page (rejection reason, notes): same treatment
+- Made admin pages responsive:
+  - Removed redundant padding (admin layout provides its own)
+  - Quick action cards: smaller on mobile (p-3, h-10 icons, text-xs)
+  - Stats grid: 3 columns on mobile, 6 on desktop
+  - Headers: flex-col on mobile, flex-row on desktop
+  - Added `shrink-0` and `min-w-0` to prevent overflow
 
 Stage Summary:
-- Hero section now features AI-generated kantor kelurahan photo as background with dark green overlay
-- Batik Kawung pattern overlay on hero and CTA sections
-- Batik Parang pattern overlay on statistics section
-- Batik dividers between all major sections
-- Batik border strips on navbar bottom, footer top, and card tops
-- Batik corner decorations on hero and vision/mission sections
-- Color scheme shifted from green-dominant to amber/gold + green accent (traditional batik colors)
-- All buttons, badges, tabs, cards use amber-600/700 primary colors
-- Green preserved for success/completed status indicators
+- Admin dashboard now uses professional sidebar layout instead of crowded top navigation
+- All textareas have fixed max-height with scroll - no more expanding and pushing buttons off screen
+- Admin pages are fully responsive for PC and mobile
+- Lint passes with no errors

@@ -65,8 +65,12 @@ export function Navbar() {
     { label: "Kelola Profil", page: "admin-profile", icon: <Settings className="h-4 w-4" /> },
   ];
 
+  // Admin users use the sidebar for navigation, so only show public links + citizen links in navbar
+  // For admins, we only show minimal links since they'll use the admin sidebar when on admin pages
   const navLinks = isLoggedIn
-    ? [...publicLinks, ...(isAdmin ? adminLinks : citizenLinks)]
+    ? isAdmin
+      ? [...publicLinks]  // Admin uses sidebar for admin nav, only show public links in navbar
+      : [...publicLinks, ...citizenLinks]
     : publicLinks;
 
   const isActive = (page: Page) => currentPage === page;
