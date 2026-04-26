@@ -110,7 +110,7 @@ export function Navbar() {
             <div className="flex flex-col">
               <span className="text-lg font-bold text-green-700 leading-tight">SIDESA</span>
               <span className="text-[10px] text-green-600 leading-tight hidden sm:block">
-                Kel. Sukamaju
+                Kel. Kampung 6
               </span>
             </div>
           </button>

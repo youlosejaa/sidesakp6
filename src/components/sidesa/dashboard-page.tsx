@@ -87,7 +87,7 @@ export function DashboardPage() {
             Selamat Datang, {session?.user?.name || "Warga"}!
           </h1>
           <p className="text-gray-500 mt-1">
-            Dashboard pelayanan administrasi Kelurahan Sukamaju
+            Dashboard pelayanan administrasi Kelurahan Kampung 6 Kota Tarakan
           </p>
         </div>
 

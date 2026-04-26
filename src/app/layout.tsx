@@ -11,24 +11,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "SIDESA - Sistem Informasi Desa/Kelurahan Sukamaju",
+  title: "SIDESA - Sistem Informasi Desa/Kelurahan Kampung 6 Kota Tarakan",
   description:
-    "Sistem Informasi Pelayanan Administrasi dan Profil Desa/Kelurahan Sukamaju. Layanan administrasi digital untuk masyarakat.",
+    "Sistem Informasi Pelayanan Administrasi dan Profil Desa/Kelurahan Kampung 6 Kota Tarakan. Layanan administrasi digital untuk masyarakat.",
   keywords: [
     "SIDESA",
     "Sistem Informasi Desa",
-    "Kelurahan Sukamaju",
+    "Kelurahan Kampung 6",
+    "Kota Tarakan",
     "Pelayanan Administrasi",
     "E-Government",
   ],
-  authors: [{ name: "Kelurahan Sukamaju" }],
+  authors: [{ name: "Kelurahan Kampung 6 Kota Tarakan" }],
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "SIDESA - Sistem Informasi Desa/Kelurahan Sukamaju",
+    title: "SIDESA - Sistem Informasi Desa/Kelurahan Kampung 6 Kota Tarakan",
     description:
-      "Sistem Informasi Pelayanan Administrasi dan Profil Desa/Kelurahan Sukamaju",
+      "Sistem Informasi Pelayanan Administrasi dan Profil Desa/Kelurahan Kampung 6 Kota Tarakan",
     type: "website",
     locale: "id_ID",
   },

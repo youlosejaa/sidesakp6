@@ -24,12 +24,12 @@ export function Footer() {
               </div>
               <div>
                 <h3 className="text-lg font-bold">SIDESA</h3>
-                <p className="text-green-300 text-xs">Kelurahan Sukamaju</p>
+                <p className="text-green-300 text-xs">Kelurahan Kampung 6 Kota Tarakan</p>
               </div>
             </div>
             <p className="text-green-200 text-sm">
               Sistem Informasi Pelayanan Administrasi dan Profil Kelurahan
-              Sukamaju. Melayani masyarakat dengan teknologi digital.
+              Kampung 6 Kota Tarakan. Melayani masyarakat dengan teknologi digital.
             </p>
           </div>
 
@@ -64,22 +64,22 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-green-200">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
-                <span>Jl. Sukamaju No. 1, Kec. Cilodong, Kab. Depok, Jawa Barat</span>
+                <span>Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0" />
-                <span>(021) 1234-5678</span>
+                <span>(0551) 123-456</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0" />
-                <span>kelurahan.sukamaju@depok.go.id</span>
+                <span>kelurahan.kampung6@tarakankota.go.id</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-8 pt-6 border-t border-green-700 text-center text-sm text-green-300">
-          &copy; 2025 Kelurahan Sukamaju. Hak cipta dilindungi undang-undang.
+          &copy; 2025 Kelurahan Kampung 6 Kota Tarakan. Hak cipta dilindungi undang-undang.
         </div>
       </div>
     </footer>

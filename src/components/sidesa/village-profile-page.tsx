@@ -91,12 +91,12 @@ export function VillageProfilePage() {
             <Landmark className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
-            {profile?.villageName || "Kelurahan Sukamaju"}
+            {profile?.villageName || "Kelurahan Kampung 6"}
           </h1>
           <p className="text-gray-500">
-            {profile?.district || "Kec. Cilodong"},{" "}
-            {profile?.regency || "Kab. Depok"},{" "}
-            {profile?.province || "Jawa Barat"}
+            {profile?.district || "Kec. Tarakan Timur"},{" "}
+            {profile?.regency || "Kota Tarakan"},{" "}
+            {profile?.province || "Kalimantan Utara"}
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function VillageProfilePage() {
                 <div>
                   <p className="text-xs text-gray-400">Alamat</p>
                   <p className="text-sm text-gray-700">
-                    {profile?.address || "Jl. Sukamaju No. 1, Kec. Cilodong, Kab. Depok, Jawa Barat"}
+                    {profile?.address || "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara"}
                   </p>
                 </div>
               </div>
@@ -133,7 +133,7 @@ export function VillageProfilePage() {
                 <div>
                   <p className="text-xs text-gray-400">Email</p>
                   <p className="text-sm text-gray-700">
-                    {profile?.email || "kelurahan.sukamaju@depok.go.id"}
+                    {profile?.email || "kelurahan.kampung6@tarakankota.go.id"}
                   </p>
                 </div>
               </div>
@@ -164,7 +164,7 @@ export function VillageProfilePage() {
             </div>
             <p className="text-gray-700 leading-relaxed">
               {profile?.vision ||
-                "Mewujudkan Kelurahan Sukamaju yang maju, mandiri, dan sejahtera melalui pelayanan administrasi yang profesional dan berbasis teknologi."}
+                "Mewujudkan Kelurahan Kampung 6 Kota Tarakan yang maju, mandiri, dan sejahtera melalui pelayanan administrasi yang profesional dan berbasis teknologi."}
             </p>
           </CardContent>
         </Card>
@@ -222,7 +222,7 @@ export function VillageProfilePage() {
               </div>
               <p className="text-gray-700 leading-relaxed">
                 {profile?.history ||
-                  "Kelurahan Sukamaju merupakan salah satu kelurahan yang terletak di Kecamatan Cilodong, Kabupaten Depok, Provinsi Jawa Barat. Kelurahan ini memiliki sejarah panjang dalam pelayanan masyarakat dan terus berupaya meningkatkan kualitas pelayanan melalui digitalisasi administrasi."}
+                  "Kelurahan Kampung 6 merupakan salah satu kelurahan yang terletak di Kecamatan Tarakan Timur, Kota Tarakan, Provinsi Kalimantan Utara. Kelurahan ini memiliki sejarah panjang dalam pelayanan masyarakat dan terus berupaya meningkatkan kualitas pelayanan melalui digitalisasi administrasi."}
               </p>
             </CardContent>
           </Card>
@@ -279,7 +279,7 @@ export function VillageProfilePage() {
               <div className="flex items-center gap-3">
                 <MapPin className="h-5 w-5 text-green-600 shrink-0" />
                 <span className="text-gray-700">
-                  {profile?.address || "Jl. Sukamaju No. 1, Kec. Cilodong, Kab. Depok, Jawa Barat"}
+                  {profile?.address || "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara"}
                 </span>
               </div>
               <Separator />
@@ -293,7 +293,7 @@ export function VillageProfilePage() {
               <div className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-green-600 shrink-0" />
                 <span className="text-gray-700">
-                  {profile?.email || "kelurahan.sukamaju@depok.go.id"}
+                  {profile?.email || "kelurahan.kampung6@tarakankota.go.id"}
                 </span>
               </div>
             </div>

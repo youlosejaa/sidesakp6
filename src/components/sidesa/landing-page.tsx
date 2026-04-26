@@ -207,10 +207,10 @@ export function LandingPage() {
           <div className="max-w-3xl">
             <Badge className="bg-green-800/50 text-green-100 border-green-500/30 mb-4 text-sm px-3 py-1">
               <Landmark className="h-3.5 w-3.5 mr-1.5" />
-              Kelurahan Sukamaju
+              Kelurahan Kampung 6 Kota Tarakan
             </Badge>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-              Sistem Informasi Pelayanan Administrasi Kelurahan Sukamaju
+              Sistem Informasi Pelayanan Administrasi Kelurahan Kampung 6 Kota Tarakan
             </h1>
             <p className="text-green-100 text-lg md:text-xl mb-8 leading-relaxed">
               Layanan administrasi digital yang cepat, mudah, dan transparan.
@@ -274,7 +274,7 @@ export function LandingPage() {
               Jenis Layanan Administrasi
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto">
-              Kelurahan Sukamaju menyediakan berbagai layanan administrasi untuk
+              Kelurahan Kampung 6 Kota Tarakan menyediakan berbagai layanan administrasi untuk
               kemudahan masyarakat
             </p>
           </div>
@@ -504,10 +504,10 @@ export function LandingPage() {
               Visi & Misi
             </h2>
             <p className="text-gray-500">
-              {villageProfile?.villageName || "Kelurahan Sukamaju"},{" "}
-              {villageProfile?.district || "Kec. Cilodong"},{" "}
-              {villageProfile?.regency || "Kab. Depok"},{" "}
-              {villageProfile?.province || "Jawa Barat"}
+              {villageProfile?.villageName || "Kelurahan Kampung 6"},{" "}
+              {villageProfile?.district || "Kec. Tarakan Timur"},{" "}
+              {villageProfile?.regency || "Kota Tarakan"},{" "}
+              {villageProfile?.province || "Kalimantan Utara"}
             </p>
           </div>
 
@@ -523,7 +523,7 @@ export function LandingPage() {
                 </div>
                 <p className="text-gray-700 leading-relaxed">
                   {villageProfile?.vision ||
-                    "Mewujudkan Kelurahan Sukamaju yang maju, mandiri, dan sejahtera melalui pelayanan administrasi yang profesional dan berbasis teknologi."}
+                    "Mewujudkan Kelurahan Kampung 6 Kota Tarakan yang maju, mandiri, dan sejahtera melalui pelayanan administrasi yang profesional dan berbasis teknologi."}
                 </p>
               </CardContent>
             </Card>
@@ -604,7 +604,7 @@ export function LandingPage() {
                 <h3 className="font-semibold text-gray-900 mb-1">Alamat</h3>
                 <p className="text-sm text-gray-500">
                   {villageProfile?.address ||
-                    "Jl. Sukamaju No. 1, Kec. Cilodong, Kab. Depok, Jawa Barat"}
+                    "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara"}
                 </p>
               </CardContent>
             </Card>
@@ -616,7 +616,7 @@ export function LandingPage() {
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1">Telepon</h3>
                 <p className="text-sm text-gray-500">
-                  {villageProfile?.phone || "(021) 1234-5678"}
+                  {villageProfile?.phone || "(0551) 123-456"}
                 </p>
               </CardContent>
             </Card>
@@ -628,7 +628,7 @@ export function LandingPage() {
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                 <p className="text-sm text-gray-500">
-                  {villageProfile?.email || "kelurahan.sukamaju@depok.go.id"}
+                  {villageProfile?.email || "kelurahan.kampung6@tarakankota.go.id"}
                 </p>
               </CardContent>
             </Card>

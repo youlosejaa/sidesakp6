@@ -100,7 +100,7 @@ export function AnnouncementsPage() {
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Pengumuman</h1>
           <p className="text-gray-500">
-            Informasi dan pengumuman terbaru dari Kelurahan Sukamaju
+            Informasi dan pengumuman terbaru dari Kelurahan Kampung 6 Kota Tarakan
           </p>
         </div>
 

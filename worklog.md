@@ -118,3 +118,30 @@ Stage Summary:
 - Admin dashboard now has interactive charts
 - All navigation links present for both roles
 - System fully functional end-to-end
+
+---
+Task ID: 11
+Agent: Main Coordinator
+Task: Rename village from "Kelurahan Suka Maju" to "Kelurahan Kampung 6 Kota Tarakan"
+
+Work Log:
+- Updated layout.tsx metadata (title, description, keywords, authors, openGraph)
+- Updated footer.tsx (village name, description, address, phone, email, copyright)
+- Updated navbar.tsx (Kel. Kampung 6)
+- Updated landing-page.tsx (hero badge, title, service text, visi/misi fallbacks, contact fallbacks)
+- Updated village-profile-page.tsx (village name, district, regency, province, address, email, phone, vision, history fallbacks)
+- Updated announcements-page.tsx (header text)
+- Updated dashboard-page.tsx (dashboard subtitle)
+- Updated prisma/seed.ts (village profile, user NIKs, addresses, announcement titles/content, form data)
+- Changed all location references: Cilandak→Tarakan Timur, Jakarta Selatan→Kota Tarakan, DKI Jakarta→Kalimantan Utara, Depok→Tarakan
+- Changed phone codes: 021→0551
+- Changed email domain: sukamaju@depok.go.id→kampung6@tarakankota.go.id
+- Changed time zone references: WIB→WITA
+- Re-seeded database successfully
+- Lint check passes, dev server running
+
+Stage Summary:
+- All "Kelurahan Sukamaju" references replaced with "Kelurahan Kampung 6 Kota Tarakan"
+- All location data updated to reflect Tarakan, Kalimantan Utara
+- Database re-seeded with updated village data
+- System fully operational

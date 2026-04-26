@@ -30,8 +30,8 @@ async function main() {
       email: "admin@kelurahan.id",
       password: adminPassword,
       role: "admin",
-      phone: "021-7654321",
-      address: "Jl. Raya Sukamaju No. 123, Cilandak, Jakarta Selatan 12430",
+      phone: "0551-123456",
+      address: "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara 77123",
       isActive: true,
     },
   });
@@ -42,9 +42,9 @@ async function main() {
       email: "warga1@email.com",
       password: citizenPassword,
       role: "citizen",
-      nik: "3201010101080001",
+      nik: "6471030101080001",
       phone: "081234567890",
-      address: "Jl. Merpati No. 45, RT 03/RW 05, Cilandak, Jakarta Selatan",
+      address: "Jl. Merpati No. 45, RT 03/RW 05, Tarakan Timur, Kota Tarakan",
       isActive: true,
     },
   });
@@ -55,9 +55,9 @@ async function main() {
       email: "warga2@email.com",
       password: citizenPassword,
       role: "citizen",
-      nik: "3201010101080002",
+      nik: "6471030101080002",
       phone: "082345678901",
-      address: "Jl. Kenanga No. 12, RT 01/RW 03, Cilandak, Jakarta Selatan",
+      address: "Jl. Kenanga No. 12, RT 01/RW 03, Tarakan Timur, Kota Tarakan",
       isActive: true,
     },
   });
@@ -68,9 +68,9 @@ async function main() {
       email: "warga3@email.com",
       password: citizenPassword,
       role: "citizen",
-      nik: "3201010101080003",
+      nik: "6471030101080003",
       phone: "083456789012",
-      address: "Jl. Anggrek No. 78, RT 07/RW 02, Cilandak, Jakarta Selatan",
+      address: "Jl. Anggrek No. 78, RT 07/RW 02, Tarakan Timur, Kota Tarakan",
       isActive: true,
     },
   });
@@ -240,12 +240,12 @@ async function main() {
 
   const villageProfile = await prisma.villageProfile.create({
     data: {
-      villageName: "Kelurahan Sukamaju",
-      district: "Kecamatan Cilandak",
-      regency: "Kota Jakarta Selatan",
-      province: "DKI Jakarta",
+      villageName: "Kelurahan Kampung 6",
+      district: "Kecamatan Tarakan Timur",
+      regency: "Kota Tarakan",
+      province: "Kalimantan Utara",
       vision:
-        "Mewujudkan Kelurahan Sukamaju yang Maju, Sejahtera, dan Berbudaya melalui Pelayanan Prima kepada Masyarakat",
+        "Mewujudkan Kelurahan Kampung 6 yang Maju, Sejahtera, dan Berbudaya melalui Pelayanan Prima kepada Masyarakat",
       mission: JSON.stringify([
         "Meningkatkan kualitas pelayanan publik yang cepat, tepat, dan transparan bagi seluruh masyarakat",
         "Mendorong partisipasi aktif masyarakat dalam pembangunan dan pemerintahan kelurahan",
@@ -254,12 +254,12 @@ async function main() {
         "Mewujudkan tata kelola pemerintahan kelurahan yang bersih, akuntabel, dan profesional",
       ]),
       history:
-        "Kelurahan Sukamaju merupakan salah satu kelurahan yang terletak di Kecamatan Cilandak, Kota Jakarta Selatan, Provinsi DKI Jakarta. Kelurahan ini dulunya merupakan daerah persawahan dan perkebunan yang secara bertahap berubah menjadi kawasan pemukiman padat penduduk seiring dengan perkembangan kota Jakarta. Nama Sukamaju sendiri berasal dari kata 'Suka' yang berarti senang dan 'Maju' yang berarti berkembang, mencerminkan harapan masyarakatnya untuk selalu maju dan berkembang. Sejak berdiri, Kelurahan Sukamaju terus berupaya meningkatkan kualitas pelayanan kepada masyarakat melalui berbagai program inovasi dan digitalisasi layanan administrasi.",
-      address: "Jl. Raya Sukamaju No. 123, Cilandak, Jakarta Selatan 12430",
-      phone: "021-7654321",
-      email: "kelurahan.sukamaju@jakarta.go.id",
-      headName: "H. Muhammad Rizki, S.Sos",
-      headNip: "197505151998031001",
+        "Kelurahan Kampung 6 merupakan salah satu kelurahan yang terletak di Kecamatan Tarakan Timur, Kota Tarakan, Provinsi Kalimantan Utara. Kelurahan ini memiliki sejarah panjang sebagai salah satu kawasan tertua di Kota Tarakan. Nama Kampung 6 berasal dari sistem penomoran kampung yang digunakan pada masa kolonial Belanda, di mana kawasan ini merupakan kampung keenam yang dibangun di sekitar pusat kota Tarakan. Seiring perkembangan waktu, Kampung 6 berkembang menjadi kawasan pemukiman dan perdagangan yang ramai. Sejak berdiri, Kelurahan Kampung 6 terus berupaya meningkatkan kualitas pelayanan kepada masyarakat melalui berbagai program inovasi dan digitalisasi layanan administrasi.",
+      address: "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara 77123",
+      phone: "0551-123456",
+      email: "kelurahan.kampung6@tarakankota.go.id",
+      headName: "H. Abdullah Mufid, S.Sos",
+      headNip: "198005152005011001",
     },
   });
 
@@ -273,9 +273,9 @@ async function main() {
   const announcements = await Promise.all([
     prisma.announcement.create({
       data: {
-        title: "Pembukaan Layanan Administrasi Digital Kelurahan Sukamaju",
+        title: "Pembukaan Layanan Administrasi Digital Kelurahan Kampung 6",
         content:
-          "Dengan bangga kami informasikan bahwa Kelurahan Sukamaju kini telah menyediakan layanan administrasi secara digital melalui Sistem Informasi Pelayanan Administrasi Desa/Kelurahan (SIDESA). Masyarakat dapat mengajukan permohonan surat keterangan secara online tanpa perlu datang ke kantor kelurahan. Silakan daftar dan login ke sistem untuk mulai menggunakan layanan ini. Untuk informasi lebih lanjut, hubungi petugas kelurahan di jam kerja.",
+          "Dengan bangga kami informasikan bahwa Kelurahan Kampung 6 Kota Tarakan kini telah menyediakan layanan administrasi secara digital melalui Sistem Informasi Pelayanan Administrasi Desa/Kelurahan (SIDESA). Masyarakat dapat mengajukan permohonan surat keterangan secara online tanpa perlu datang ke kantor kelurahan. Silakan daftar dan login ke sistem untuk mulai menggunakan layanan ini. Untuk informasi lebih lanjut, hubungi petugas kelurahan di jam kerja.",
         category: "announcement",
         isPublished: true,
         authorId: admin.id,
@@ -285,7 +285,7 @@ async function main() {
       data: {
         title: "Jadwal Pelayanan Kelurahan selama Bulan Ramadhan",
         content:
-          "Diberitahukan kepada seluruh masyarakat Kelurahan Sukamaju bahwa selama bulan Ramadhan, jam pelayanan kelurahan diubah menjadi: Senin - Jumat pukul 08.00 - 14.00 WIB dan Sabtu pukul 08.00 - 11.00 WIB. Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertiannya.",
+          "Diberitahukan kepada seluruh masyarakat Kelurahan Kampung 6 Kota Tarakan bahwa selama bulan Ramadhan, jam pelayanan kelurahan diubah menjadi: Senin - Jumat pukul 08.00 - 14.00 WITA dan Sabtu pukul 08.00 - 11.00 WITA. Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertiannya.",
         category: "info",
         isPublished: true,
         authorId: admin.id,
@@ -295,7 +295,7 @@ async function main() {
       data: {
         title: "Program Bantuan Sosial PKH Tahap II Tahun 2025",
         content:
-          "Diberitahukan kepada masyarakat Kelurahan Sukamaju bahwa penyaluran Program Keluarga Harapan (PKH) Tahap II Tahun 2025 akan dilaksanakan pada bulan Maret 2025. Bagi warga yang telah terdata sebagai penerima manfaat PKH, diharapkan untuk mengecek kelayakan di kantor kelurahan atau melalui sistem online. Bagi warga yang belum terdata namun memenuhi kriteria, silakan ajukan Surat Keterangan Tidak Mampu (SKTM) melalui layanan administrasi kelurahan.",
+          "Diberitahukan kepada masyarakat Kelurahan Kampung 6 Kota Tarakan bahwa penyaluran Program Keluarga Harapan (PKH) Tahap II Tahun 2025 akan dilaksanakan pada bulan Maret 2025. Bagi warga yang telah terdata sebagai penerima manfaat PKH, diharapkan untuk mengecek kelayakan di kantor kelurahan atau melalui sistem online. Bagi warga yang belum terdata namun memenuhi kriteria, silakan ajukan Surat Keterangan Tidak Mampu (SKTM) melalui layanan administrasi kelurahan.",
         category: "news",
         isPublished: true,
         authorId: admin.id,
@@ -303,9 +303,9 @@ async function main() {
     }),
     prisma.announcement.create({
       data: {
-        title: "Musrenbang Kelurahan Sukamaju Tahun 2025",
+        title: "Musrenbang Kelurahan Kampung 6 Tahun 2025",
         content:
-          "Dalam rangka penyusunan Rencana Pembangunan Tahun 2026, Kelurahan Sukamaju akan mengadakan Musyawarah Perencanaan Pembangunan (Musrenbang) Kelurahan pada hari Sabtu, 15 Maret 2025, pukul 09.00 - 12.00 WIB di Aula Kelurahan Sukamaju. Seluruh elemen masyarakat diundang untuk berpartisipasi menyampaikan aspirasi dan usulan program pembangunan. Harap hadir tepat waktu.",
+          "Dalam rangka penyusunan Rencana Pembangunan Tahun 2026, Kelurahan Kampung 6 Kota Tarakan akan mengadakan Musyawarah Perencanaan Pembangunan (Musrenbang) Kelurahan pada hari Sabtu, 15 Maret 2025, pukul 09.00 - 12.00 WITA di Aula Kelurahan Kampung 6. Seluruh elemen masyarakat diundang untuk berpartisipasi menyampaikan aspirasi dan usulan program pembangunan. Harap hadir tepat waktu.",
         category: "announcement",
         isPublished: true,
         authorId: admin.id,
@@ -313,9 +313,9 @@ async function main() {
     }),
     prisma.announcement.create({
       data: {
-        title: "Vaksinasi COVID-19 Booster di Kelurahan Sukamaju",
+        title: "Vaksinasi COVID-19 Booster di Kelurahan Kampung 6",
         content:
-          "Dinas Kesehatan Kota Jakarta Selatan bekerja sama dengan Kelurahan Sukamaju akan menyelenggarakan kegiatan vaksinasi COVID-19 booster pada hari Minggu, 23 Maret 2025, pukul 08.00 - 14.00 WIB di Balai Warga Kelurahan Sukamaju. Persyaratan: membawa KTP asli dan kartu vaksinasi sebelumnya. Vaksinasi gratis untuk seluruh warga. Mari bersama-sama meningkatkan kekebalan tubuh kita.",
+          "Dinas Kesehatan Kota Tarakan bekerja sama dengan Kelurahan Kampung 6 akan menyelenggarakan kegiatan vaksinasi COVID-19 booster pada hari Minggu, 23 Maret 2025, pukul 08.00 - 14.00 WITA di Balai Warga Kelurahan Kampung 6. Persyaratan: membawa KTP asli dan kartu vaksinasi sebelumnya. Vaksinasi gratis untuk seluruh warga. Mari bersama-sama meningkatkan kekebalan tubuh kita.",
         category: "news",
         isPublished: true,
         authorId: admin.id,
@@ -340,11 +340,11 @@ async function main() {
       status: "completed",
       formData: JSON.stringify({
         nama: "Budi Santoso",
-        nik: "3201010101080001",
-        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Cilandak, Jakarta Selatan",
+        nik: "6471030101080001",
+        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Tarakan Timur, Kota Tarakan",
         jenisUsaha: "Toko Kelontong",
         namaUsaha: "Toko Berkah Jaya",
-        alamatUsaha: "Jl. Merpati No. 46, RT 03/RW 05, Cilandak, Jakarta Selatan",
+        alamatUsaha: "Jl. Merpati No. 46, RT 03/RW 05, Tarakan Timur, Kota Tarakan",
         tanggalMulai: "2020-01-15",
       }),
       createdAt: new Date("2025-01-10T08:30:00"),
@@ -398,12 +398,12 @@ async function main() {
       status: "in_process",
       formData: JSON.stringify({
         nama: "Siti Aminah",
-        nik: "3201010101080002",
-        tempatLahir: "Jakarta",
+        nik: "6471030101080002",
+        tempatLahir: "Tarakan",
         tanggalLahir: "1990-05-20",
         pekerjaan: "Buruh Harian Lepas",
         penghasilan: "Rp 1.500.000/bulan",
-        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Cilandak, Jakarta Selatan",
+        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Tarakan Timur, Kota Tarakan",
         jumlahTanggungan: "4 orang",
       }),
       createdAt: new Date("2025-02-05T10:15:00"),
@@ -449,11 +449,11 @@ async function main() {
       status: "verified",
       formData: JSON.stringify({
         nama: "Ahmad Hidayat",
-        nik: "3201010101080003",
-        tempatLahir: "Bandung",
+        nik: "6471030101080003",
+        tempatLahir: "Tarakan",
         tanggalLahir: "1995-08-12",
         jenisKelamin: "Laki-laki",
-        alamat: "Jl. Anggrek No. 78, RT 07/RW 02, Cilandak, Jakarta Selatan",
+        alamat: "Jl. Anggrek No. 78, RT 07/RW 02, Tarakan Timur, Kota Tarakan",
         keperluan: "Melamar pekerjaan di PT Maju Bersama",
       }),
       createdAt: new Date("2025-02-10T13:45:00"),
@@ -491,10 +491,10 @@ async function main() {
       status: "submitted",
       formData: JSON.stringify({
         nama: "Budi Santoso",
-        nik: "3201010101080001",
-        tempatLahir: "Jakarta",
+        nik: "6471030101080001",
+        tempatLahir: "Tarakan",
         tanggalLahir: "1985-03-10",
-        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Cilandak, Jakarta Selatan",
+        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Tarakan Timur, Kota Tarakan",
         tanggalDomisili: "2018-06-01",
         keperluan: "Pendaftaran sekolah anak",
       }),
@@ -527,11 +527,11 @@ async function main() {
         "Dokumen persyaratan tidak lengkap. Fotokopi KTP dan surat pengantar RT/RW belum dilampirkan. Silakan ajukan kembali dengan melengkapi seluruh dokumen yang diperlukan.",
       formData: JSON.stringify({
         nama: "Siti Aminah",
-        nik: "3201010101080002",
-        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Cilandak, Jakarta Selatan",
+        nik: "6471030101080002",
+        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Tarakan Timur, Kota Tarakan",
         jenisUsaha: "Usaha Katering Rumahan",
         namaUsaha: "Katering Bu Siti",
-        alamatUsaha: "Jl. Kenanga No. 12, RT 01/RW 03, Cilandak, Jakarta Selatan",
+        alamatUsaha: "Jl. Kenanga No. 12, RT 01/RW 03, Tarakan Timur, Kota Tarakan",
         tanggalMulai: "2023-03-01",
       }),
       createdAt: new Date("2025-02-08T14:30:00"),
@@ -571,11 +571,11 @@ async function main() {
       status: "collected",
       formData: JSON.stringify({
         nama: "Ahmad Hidayat",
-        nik: "3201010101080003",
+        nik: "6471030101080003",
         alamatAsal:
-          "Jl. Anggrek No. 78, RT 07/RW 02, Cilandak, Jakarta Selatan",
+          "Jl. Anggrek No. 78, RT 07/RW 02, Tarakan Timur, Kota Tarakan",
         alamatTujuan:
-          "Jl. Melati No. 55, RT 04/RW 01, Kec. Tanjung Barat, Jakarta Selatan",
+          "Jl. Melati No. 55, RT 04/RW 01, Kec. Tarakan Tengah, Kota Tarakan",
         alasanPindah: "Pindah kerja",
         jumlahAnggota: "3 orang",
       }),
@@ -640,11 +640,11 @@ async function main() {
       formData: JSON.stringify({
         namaBayi: "Dewi Santoso",
         jenisKelaminBayi: "Perempuan",
-        tempatLahirBayi: "Jakarta",
+        tempatLahirBayi: "Tarakan",
         tanggalLahirBayi: "2025-02-01",
         namaAyah: "Budi Santoso",
         namaIbu: "Rina Wulandari",
-        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Cilandak, Jakarta Selatan",
+        alamat: "Jl. Merpati No. 45, RT 03/RW 05, Tarakan Timur, Kota Tarakan",
       }),
       createdAt: new Date("2025-02-03T08:00:00"),
       updatedAt: new Date("2025-02-07T16:00:00"),
@@ -697,11 +697,11 @@ async function main() {
       status: "in_process",
       formData: JSON.stringify({
         nama: "Siti Aminah",
-        nik: "3201010101080002",
-        tempatLahir: "Jakarta",
+        nik: "6471030101080002",
+        tempatLahir: "Tarakan",
         tanggalLahir: "1990-05-20",
         jenisKelamin: "Perempuan",
-        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Cilandak, Jakarta Selatan",
+        alamat: "Jl. Kenanga No. 12, RT 01/RW 03, Tarakan Timur, Kota Tarakan",
         jenisPengurusan: "Perpanjangan KTP-el",
       }),
       createdAt: new Date("2025-02-12T15:00:00"),
