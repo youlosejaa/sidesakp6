@@ -212,7 +212,7 @@ export function LandingPage() {
         {/* Background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/kantor-kelurahan.png')" }}
+          style={{ backgroundImage: "url('/images/kantor-kelurahan.jpg')" }}
         />
         {/* Dark overlay with green tint */}
         <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-800/80 to-green-900/70" />
@@ -682,7 +682,7 @@ export function LandingPage() {
           {/* Background image */}
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url('/images/kantor-kelurahan.png')" }}
+            style={{ backgroundImage: "url('/images/kantor-kelurahan.jpg')" }}
           />
           {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-r from-green-800/95 via-amber-900/90 to-green-800/95" />
