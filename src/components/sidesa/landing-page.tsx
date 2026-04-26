@@ -245,7 +245,7 @@ export function LandingPage() {
                     size="lg"
                     variant="outline"
                     onClick={() => navigate("register")}
-                    className="border-white/40 text-white hover:bg-white/10 font-semibold text-base px-8"
+                    className="bg-white/15 border-white/50 text-white hover:bg-white/25 font-semibold text-base px-8 backdrop-blur-sm"
                   >
                     Daftar Akun
                   </Button>
@@ -660,7 +660,7 @@ export function LandingPage() {
                 size="lg"
                 variant="outline"
                 onClick={() => navigate("login")}
-                className="border-white/40 text-white hover:bg-white/10 px-8"
+                className="bg-white/15 border-white/50 text-white hover:bg-white/25 px-8 backdrop-blur-sm"
               >
                 Sudah Punya Akun? Masuk
               </Button>
