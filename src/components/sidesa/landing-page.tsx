@@ -208,34 +208,31 @@ export function LandingPage() {
   return (
     <div className="flex flex-col">
       {/* Hero Section - with kantor kelurahan photo background */}
-      <section className="relative text-white overflow-hidden min-h-[520px] md:min-h-[600px] lg:min-h-[680px] flex items-center">
-        {/* Background image */}
+      <section className="relative text-white overflow-hidden flex items-center min-h-[70vh] sm:min-h-[75vh] md:min-h-[80vh] lg:min-h-[85vh]">
+        {/* Background image - fully visible */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-center md:bg-[center_30%] bg-no-repeat"
           style={{ backgroundImage: "url('/images/kantor-kelurahan.jpg')" }}
         />
-        {/* Dark overlay with green tint */}
-        <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-800/80 to-green-900/70" />
-        {/* Batik pattern overlay */}
-        <BatikKawungPattern opacity={0.06} className="text-white" />
-        {/* Batik corner decorations */}
-        <BatikCorner position="top-right" className="opacity-10" />
-        <BatikCorner position="bottom-left" className="opacity-10" />
+        {/* Subtle dark gradient from bottom for text readability - photo remains visible */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
+        {/* Subtle side gradient for mobile readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent md:from-black/20" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36 w-full">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 md:py-20 lg:py-28 w-full">
           <div className="max-w-3xl">
-            <Badge className="bg-amber-600/80 text-amber-50 border-amber-500/30 mb-4 text-sm px-3 py-1">
-              <Landmark className="h-3.5 w-3.5 mr-1.5" />
+            <Badge className="bg-amber-600/90 text-amber-50 border-amber-400/40 mb-3 sm:mb-4 text-xs sm:text-sm px-2.5 sm:px-3 py-1 backdrop-blur-sm">
+              <Landmark className="h-3 w-3 sm:h-3.5 sm:w-3.5 mr-1.5" />
               Kelurahan Kampung 6 Kota Tarakan
             </Badge>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-lg">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-4 sm:mb-6 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
               Sistem Informasi Pelayanan Administrasi Kelurahan Kampung 6 Kota Tarakan
             </h1>
-            <p className="text-green-100 text-lg md:text-xl mb-8 leading-relaxed drop-shadow">
+            <p className="text-white/90 text-sm sm:text-base md:text-lg lg:text-xl mb-6 sm:mb-8 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)] max-w-2xl">
               Layanan administrasi digital yang cepat, mudah, dan transparan.
               Ajukan permohonan layanan kapan saja dan di mana saja.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
               {session?.user ? (
                 <Button
                   size="lg"
@@ -246,9 +243,9 @@ export function LandingPage() {
                         : "dashboard"
                     )
                   }
-                  className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-base px-8 shadow-lg"
+                  className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-sm sm:text-base px-6 sm:px-8 shadow-lg w-full sm:w-auto"
                 >
-                  <ArrowRight className="h-5 w-5 mr-2" />
+                  <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5 mr-2" />
                   Ke Dashboard
                 </Button>
               ) : (
@@ -256,7 +253,7 @@ export function LandingPage() {
                   <Button
                     size="lg"
                     onClick={() => navigate("login")}
-                    className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-base px-8 shadow-lg"
+                    className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-sm sm:text-base px-6 sm:px-8 shadow-lg w-full sm:w-auto"
                   >
                     Masuk
                   </Button>
@@ -264,7 +261,7 @@ export function LandingPage() {
                     size="lg"
                     variant="outline"
                     onClick={() => navigate("register")}
-                    className="bg-white/15 border-amber-400/50 text-white hover:bg-white/25 font-semibold text-base px-8 backdrop-blur-sm"
+                    className="bg-white/20 border-white/40 text-white hover:bg-white/30 font-semibold text-sm sm:text-base px-6 sm:px-8 backdrop-blur-sm w-full sm:w-auto"
                   >
                     Daftar Akun
                   </Button>
@@ -274,10 +271,9 @@ export function LandingPage() {
           </div>
         </div>
 
-        {/* Batik decorative bottom border */}
+        {/* Decorative bottom wave */}
         <div className="absolute bottom-0 left-0 right-0">
-          <BatikBorderStrip color="amber" className="opacity-50" />
-          <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
             <path
               d="M0 100L48 88C96 76 192 52 288 40C384 28 480 28 576 34C672 40 768 52 864 58C960 64 1056 64 1152 58C1248 52 1344 40 1392 34L1440 28V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0Z"
               fill="white"
@@ -678,32 +674,29 @@ export function LandingPage() {
 
       {/* CTA Section */}
       {!session?.user && (
-        <section className="relative py-16 md:py-20 text-white overflow-hidden">
+        <section className="relative py-12 sm:py-16 md:py-20 text-white overflow-hidden">
           {/* Background image */}
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
             style={{ backgroundImage: "url('/images/kantor-kelurahan.jpg')" }}
           />
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-green-800/95 via-amber-900/90 to-green-800/95" />
-          {/* Batik pattern */}
-          <BatikKawungPattern opacity={0.05} className="text-white" />
-          <BatikBorderStrip color="amber" className="absolute top-0 left-0 right-0 opacity-40" />
+          {/* Subtle dark overlay - photo still visible */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <TrendingUp className="h-12 w-12 mx-auto mb-4 text-amber-300" />
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            <TrendingUp className="h-10 w-10 sm:h-12 sm:w-12 mx-auto mb-3 sm:mb-4 text-amber-300 drop-shadow" />
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-3 sm:mb-4 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
               Mulai Gunakan Layanan Digital Sekarang
             </h2>
-            <p className="text-amber-100 mb-8 text-lg">
+            <p className="text-white/85 mb-6 sm:mb-8 text-sm sm:text-base md:text-lg max-w-2xl mx-auto drop-shadow">
               Daftar akun untuk mengakses seluruh layanan administrasi kelurahan
               secara online
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3 justify-center">
               <Button
                 size="lg"
                 onClick={() => navigate("register")}
-                className="bg-amber-600 text-white hover:bg-amber-700 font-semibold px-8 shadow-lg"
+                className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-sm sm:text-base px-6 sm:px-8 shadow-lg w-full sm:w-auto"
               >
                 Daftar Sekarang
               </Button>
@@ -711,7 +704,7 @@ export function LandingPage() {
                 size="lg"
                 variant="outline"
                 onClick={() => navigate("login")}
-                className="bg-white/15 border-amber-400/50 text-white hover:bg-white/25 px-8 backdrop-blur-sm"
+                className="bg-white/20 border-white/40 text-white hover:bg-white/30 font-semibold text-sm sm:text-base px-6 sm:px-8 backdrop-blur-sm w-full sm:w-auto"
               >
                 Sudah Punya Akun? Masuk
               </Button>
