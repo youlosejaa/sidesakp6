@@ -1,0 +1,87 @@
+"use client";
+
+import { useAppStore } from "@/lib/store";
+import type { Page } from "@/lib/store";
+import { Landmark, Phone, Mail, MapPin } from "lucide-react";
+
+export function Footer() {
+  const { navigate } = useAppStore();
+
+  const footerLinks: { label: string; page: Page }[] = [
+    { label: "Profil", page: "profile" },
+    { label: "Pengumuman", page: "announcements" },
+  ];
+
+  return (
+    <footer className="bg-green-800 text-white mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Branding */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <div className="h-9 w-9 bg-green-600 rounded-lg flex items-center justify-center">
+                <Landmark className="h-5 w-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold">SIDESA</h3>
+                <p className="text-green-300 text-xs">Kelurahan Sukamaju</p>
+              </div>
+            </div>
+            <p className="text-green-200 text-sm">
+              Sistem Informasi Pelayanan Administrasi dan Profil Kelurahan
+              Sukamaju. Melayani masyarakat dengan teknologi digital.
+            </p>
+          </div>
+
+          {/* Links */}
+          <div>
+            <h4 className="font-semibold mb-3">Tautan</h4>
+            <ul className="space-y-2">
+              {footerLinks.map((link) => (
+                <li key={link.page}>
+                  <button
+                    onClick={() => navigate(link.page)}
+                    className="text-green-200 hover:text-white transition-colors text-sm"
+                  >
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  onClick={() => navigate("home")}
+                  className="text-green-200 hover:text-white transition-colors text-sm"
+                >
+                  Beranda
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-semibold mb-3">Kontak</h4>
+            <ul className="space-y-2 text-sm text-green-200">
+              <li className="flex items-start gap-2">
+                <MapPin className="h-4 w-4 mt-0.5 shrink-0" />
+                <span>Jl. Sukamaju No. 1, Kec. Cilodong, Kab. Depok, Jawa Barat</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0" />
+                <span>(021) 1234-5678</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0" />
+                <span>kelurahan.sukamaju@depok.go.id</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-green-700 text-center text-sm text-green-300">
+          &copy; 2025 Kelurahan Sukamaju. Hak cipta dilindungi undang-undang.
+        </div>
+      </div>
+    </footer>
+  );
+}

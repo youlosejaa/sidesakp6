@@ -1,0 +1,141 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// SYSTEM INFO DESA/KELURAHAN
+// Sistem Informasi Pelayanan Administrasi
+// dan Profil Desa/Kelurahan
+// ============================================
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String   @unique
+  password      String
+  role          String   @default("citizen") // "admin" or "citizen"
+  nik           String?  @unique // National ID - 16 digits for citizens
+  phone         String?
+  address       String?
+  avatar        String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  serviceRequests ServiceRequest[]
+  announcements   Announcement[]
+
+  @@map("users")
+}
+
+model ServiceType {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique // e.g., "SKU", "SKCK", "SKTM"
+  description String?
+  requirements String? // JSON string of required documents
+  template    String? // Document template
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  serviceRequests ServiceRequest[]
+
+  @@map("service_types")
+}
+
+model ServiceRequest {
+  id              String   @id @default(cuid())
+  requestId       String   @unique // Auto-generated request ID, e.g., "REQ-2025-0001"
+  documentNumber  String?  @unique // Auto-generated doc number when completed
+  userId          String
+  serviceTypeId   String
+  status          String   @default("submitted") // submitted, verified, rejected, in_process, completed, collected
+  rejectionReason String?
+  notes           String?
+  formData        String   // JSON string with form field values
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  user        User        @relation(fields: [userId], references: [id])
+  serviceType ServiceType @relation(fields: [serviceTypeId], references: [id])
+  documents   Document[]
+  statusLogs  StatusLog[]
+
+  @@map("service_requests")
+}
+
+model StatusLog {
+  id              String   @id @default(cuid())
+  serviceRequestId String
+  fromStatus      String?
+  toStatus        String
+  notes           String?
+  changedBy       String? // User ID who changed
+  createdAt       DateTime @default(now())
+
+  serviceRequest ServiceRequest @relation(fields: [serviceRequestId], references: [id])
+
+  @@map("status_logs")
+}
+
+model Document {
+  id              String   @id @default(cuid())
+  serviceRequestId String
+  fileName        String
+  originalName    String
+  filePath        String
+  fileType        String // "requirement" | "result"
+  mimeType        String
+  fileSize        Int
+  createdAt       DateTime @default(now())
+
+  serviceRequest ServiceRequest @relation(fields: [serviceRequestId], references: [id])
+
+  @@map("documents")
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  title       String
+  content     String
+  category    String   @default("info") // info, news, announcement
+  isPublished Boolean  @default(true)
+  authorId    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  author User @relation(fields: [authorId], references: [id])
+
+  @@map("announcements")
+}
+
+model VillageProfile {
+  id                String   @id @default(cuid())
+  villageName       String
+  district          String
+  regency           String
+  province          String
+  vision            String?
+  mission           String? // JSON array of mission items
+  history           String?
+  organizationChart String? // JSON structure for org chart
+  address           String?
+  phone             String?
+  email             String?
+  logo              String?
+  headName          String? // Nama Kepala Desa/Lurah
+  headNip           String? // NIP Kepala Desa/Lurah
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("village_profiles")
+}
