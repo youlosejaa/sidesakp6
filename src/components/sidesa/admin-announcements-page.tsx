@@ -65,7 +65,7 @@ export function AdminAnnouncementsPage() {
   const fetchAnnouncements = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/announcements?limit=50");
+      const res = await fetch("/api/announcements?limit=50&includeDrafts=true");
       const data = await res.json();
       if (data.success) setAnnouncements(data.data);
     } catch {

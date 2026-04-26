@@ -12,6 +12,8 @@ import {
   Save,
   AlertCircle,
   CheckCircle,
+  PlusCircle,
+  X,
 } from "lucide-react";
 
 interface VillageProfileData {
@@ -37,7 +39,6 @@ export function AdminProfilePage() {
     regency: "",
     province: "",
     vision: "",
-    mission: "",
     history: "",
     address: "",
     phone: "",
@@ -45,6 +46,7 @@ export function AdminProfilePage() {
     headName: "",
     headNip: "",
   });
+  const [missions, setMissions] = useState<string[]>([""]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -62,9 +64,6 @@ export function AdminProfilePage() {
           regency: p.regency || "",
           province: p.province || "",
           vision: p.vision || "",
-          mission: Array.isArray(p.mission)
-            ? JSON.stringify(p.mission)
-            : p.mission || "",
           history: p.history || "",
           address: p.address || "",
           phone: p.phone || "",
@@ -72,6 +71,21 @@ export function AdminProfilePage() {
           headName: p.headName || "",
           headNip: p.headNip || "",
         });
+
+        // Parse mission into array
+        let missionItems: string[] = [];
+        if (p.mission) {
+          try {
+            const parsed = JSON.parse(p.mission);
+            if (Array.isArray(parsed)) {
+              missionItems = parsed.filter((s: string) => s.trim());
+            }
+          } catch {
+            missionItems = [p.mission];
+          }
+        }
+        if (missionItems.length === 0) missionItems = [""];
+        setMissions(missionItems);
       }
     } catch {
       // silent fail
@@ -84,29 +98,33 @@ export function AdminProfilePage() {
     fetchProfile();
   }, [fetchProfile]);
 
+  const addMission = () => {
+    setMissions([...missions, ""]);
+  };
+
+  const removeMission = (index: number) => {
+    if (missions.length <= 1) return;
+    setMissions(missions.filter((_, i) => i !== index));
+  };
+
+  const updateMission = (index: number, value: string) => {
+    const updated = [...missions];
+    updated[index] = value;
+    setMissions(updated);
+  };
+
   const handleSave = async () => {
     setSaving(true);
     setError("");
     setSuccess(false);
 
     try {
-      // Parse mission if it's a JSON array
-      let missionValue = form.mission;
-      try {
-        const parsed = JSON.parse(form.mission);
-        if (Array.isArray(parsed)) {
-          missionValue = JSON.stringify(parsed);
-        }
-      } catch {
-        // If not JSON, convert comma-separated to array
-        if (form.mission.includes(",")) {
-          missionValue = JSON.stringify(
-            form.mission.split(",").map((s) => s.trim())
-          );
-        } else {
-          missionValue = JSON.stringify([form.mission]);
-        }
-      }
+      // Convert missions array to JSON string, filtering empty entries
+      const missionValue = JSON.stringify(
+        missions.filter((m) => m.trim()).length > 0
+          ? missions.filter((m) => m.trim())
+          : [""]
+      );
 
       const res = await fetch("/api/village-profile/update", {
         method: "PUT",
@@ -169,6 +187,7 @@ export function AdminProfilePage() {
               </div>
             )}
 
+            {/* Informasi Dasar */}
             <CardHeader className="p-0">
               <CardTitle className="text-base">Informasi Dasar</CardTitle>
             </CardHeader>
@@ -211,6 +230,7 @@ export function AdminProfilePage() {
               </div>
             </div>
 
+            {/* Kepala Kelurahan */}
             <CardHeader className="p-0 pt-2">
               <CardTitle className="text-base">Kepala Kelurahan</CardTitle>
             </CardHeader>
@@ -235,6 +255,7 @@ export function AdminProfilePage() {
               </div>
             </div>
 
+            {/* Kontak */}
             <CardHeader className="p-0 pt-2">
               <CardTitle className="text-base">Kontak</CardTitle>
             </CardHeader>
@@ -272,6 +293,7 @@ export function AdminProfilePage() {
               </div>
             </div>
 
+            {/* Visi & Misi */}
             <CardHeader className="p-0 pt-2">
               <CardTitle className="text-base">Visi & Misi</CardTitle>
             </CardHeader>
@@ -287,17 +309,49 @@ export function AdminProfilePage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Misi</Label>
-                <Textarea
-                  value={form.mission}
-                  onChange={(e) => setForm({ ...form, mission: e.target.value })}
-                  placeholder='Misi kelurahan (pisahkan dengan koma, atau gunakan format JSON array: ["Misi 1", "Misi 2"])'
-                  rows={4}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
-                />
+                <div className="flex items-center justify-between">
+                  <Label>Misi</Label>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={addMission}
+                    className="text-green-600 hover:text-green-700 hover:bg-green-50 h-7 text-xs"
+                  >
+                    <PlusCircle className="h-3.5 w-3.5 mr-1" />
+                    Tambah Misi
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  {missions.map((mission, idx) => (
+                    <div key={idx} className="flex items-start gap-2">
+                      <span className="bg-green-100 text-green-700 text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-2">
+                        {idx + 1}
+                      </span>
+                      <Input
+                        value={mission}
+                        onChange={(e) => updateMission(idx, e.target.value)}
+                        placeholder={`Misi ke-${idx + 1}`}
+                        className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                      />
+                      {missions.length > 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => removeMission(idx)}
+                          className="text-red-400 hover:text-red-600 hover:bg-red-50 h-9 w-9 shrink-0 p-0"
+                        >
+                          <X className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
+            {/* Sejarah */}
             <CardHeader className="p-0 pt-2">
               <CardTitle className="text-base">Sejarah</CardTitle>
             </CardHeader>

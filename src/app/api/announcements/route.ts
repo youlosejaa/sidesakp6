@@ -11,9 +11,16 @@ export async function GET(request: NextRequest) {
 
     const skip = (page - 1) * limit;
 
-    const where: Record<string, unknown> = {
-      isPublished: true,
-    };
+    const session = await getAuthSession();
+    const isAdmin = session?.user && (session.user as { role: string }).role === "admin";
+    const includeDrafts = searchParams.get("includeDrafts") === "true";
+
+    const where: Record<string, unknown> = {};
+
+    // Only filter by isPublished for non-admin or when not explicitly including drafts
+    if (!isAdmin || !includeDrafts) {
+      where.isPublished = true;
+    }
 
     if (category) {
       where.category = category;

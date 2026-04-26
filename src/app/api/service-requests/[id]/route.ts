@@ -105,6 +105,24 @@ export async function PUT(
     const updateData: Record<string, unknown> = {};
 
     if (status && status !== existingRequest.status) {
+      // Validate status transition
+      const validTransitions: Record<string, string[]> = {
+        submitted: ["verified", "rejected"],
+        verified: ["in_process", "rejected"],
+        in_process: ["completed", "rejected"],
+        completed: ["collected"],
+        collected: [],
+        rejected: [],
+      };
+
+      const allowed = validTransitions[existingRequest.status] || [];
+      if (!allowed.includes(status)) {
+        return NextResponse.json(
+          { success: false, error: `Transisi status dari "${existingRequest.status}" ke "${status}" tidak valid` },
+          { status: 400 }
+        );
+      }
+
       updateData.status = status;
 
       // When status changes to completed, auto-generate documentNumber

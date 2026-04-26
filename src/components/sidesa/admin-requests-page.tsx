@@ -88,6 +88,7 @@ export function AdminRequestsPage() {
   const [rejectionReason, setRejectionReason] = useState("");
   const [updating, setUpdating] = useState(false);
   const [updateSuccess, setUpdateSuccess] = useState(false);
+  const [updateError, setUpdateError] = useState("");
 
   const fetchRequests = useCallback(
     async (page: number, status: string) => {
@@ -121,6 +122,7 @@ export function AdminRequestsPage() {
     if (!selectedRequest || !newStatus) return;
     setUpdating(true);
     setUpdateSuccess(false);
+    setUpdateError("");
 
     try {
       const body: Record<string, string> = { status: newStatus };
@@ -146,9 +148,11 @@ export function AdminRequestsPage() {
           setRejectionReason("");
           setUpdateSuccess(false);
         }, 1000);
+      } else {
+        setUpdateError(data.error || "Gagal memperbarui status");
       }
     } catch {
-      // silent fail
+      setUpdateError("Terjadi kesalahan jaringan");
     } finally {
       setUpdating(false);
     }
@@ -280,6 +284,12 @@ export function AdminRequestsPage() {
                                   <DialogTitle>Update Status Permohonan</DialogTitle>
                                 </DialogHeader>
                                 <div className="space-y-4 mt-4">
+                                  {updateError && (
+                                    <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+                                      <AlertCircle className="h-4 w-4 shrink-0" />
+                                      {updateError}
+                                    </div>
+                                  )}
                                   {updateSuccess && (
                                     <div className="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm">
                                       <CheckCircle className="h-4 w-4" />
