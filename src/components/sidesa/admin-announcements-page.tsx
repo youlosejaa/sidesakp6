@@ -156,7 +156,7 @@ export function AdminAnnouncementsPage() {
           </div>
           <Button
             onClick={openCreateDialog}
-            className="bg-green-600 hover:bg-green-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             <PlusCircle className="h-4 w-4 mr-2" />
             Buat Pengumuman
@@ -230,7 +230,7 @@ export function AdminAnnouncementsPage() {
               <Button
                 onClick={handleSave}
                 disabled={saving || !form.title || !form.content}
-                className="w-full bg-green-600 hover:bg-green-700 text-white"
+                className="w-full bg-amber-600 hover:bg-amber-700 text-white"
               >
                 {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
                 {editId ? "Simpan Perubahan" : "Buat Pengumuman"}
@@ -242,16 +242,16 @@ export function AdminAnnouncementsPage() {
         {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
           </div>
         ) : announcements.length > 0 ? (
           <div className="space-y-3">
             {announcements.map((ann) => (
-              <Card key={ann.id} className="border-green-50">
+              <Card key={ann.id} className="border-amber-50">
                 <CardContent className="p-4 flex items-center justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
-                      <Badge className="bg-green-100 text-green-700 text-xs">
+                      <Badge className="bg-amber-100 text-amber-700 text-xs">
                         {categoryLabels[ann.category] || ann.category}
                       </Badge>
                       {!ann.isPublished && (

@@ -325,7 +325,7 @@ export default function UserManagement() {
               variant="ghost"
               size="sm"
               onClick={() => fetchUsers(pagination.page)}
-              className="text-emerald-600"
+              className="text-amber-600"
             >
               <RefreshCw className="h-4 w-4" />
             </Button>
@@ -333,7 +333,7 @@ export default function UserManagement() {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+              <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
             </div>
           ) : users.length > 0 ? (
             <>
@@ -567,7 +567,7 @@ export default function UserManagement() {
             <Button
               onClick={handleSaveUser}
               disabled={saving}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-amber-600 hover:bg-amber-700 text-white"
             >
               {saving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
               Simpan

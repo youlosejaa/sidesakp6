@@ -95,7 +95,7 @@ export function MyRequestsPage() {
           </div>
           <Button
             onClick={() => navigate("new-request")}
-            className="bg-green-600 hover:bg-green-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             <PlusCircle className="h-4 w-4 mr-2" />
             Buat Baru
@@ -110,7 +110,7 @@ export function MyRequestsPage() {
               placeholder="Cari permohonan..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 border-green-200 focus:border-green-500 focus:ring-green-500"
+              className="pl-9 border-amber-200 focus:border-amber-500 focus:ring-amber-500"
             />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -121,8 +121,8 @@ export function MyRequestsPage() {
                 size="sm"
                 className={
                   statusFilter === f.value
-                    ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "border-green-200 text-gray-600"
+                    ? "bg-amber-600 hover:bg-amber-700 text-white"
+                    : "border-amber-200 text-gray-600"
                 }
                 onClick={() => setStatusFilter(f.value)}
               >
@@ -135,7 +135,7 @@ export function MyRequestsPage() {
         {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
           </div>
         ) : requests.length > 0 ? (
           <>
@@ -150,12 +150,12 @@ export function MyRequestsPage() {
                 .map((req) => (
                   <Card
                     key={req.id}
-                    className="border-green-50 hover:shadow-md transition-shadow cursor-pointer"
+                    className="border-amber-50 hover:shadow-md transition-shadow cursor-pointer"
                     onClick={() => navigate("request-detail", { id: req.id })}
                   >
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600 shrink-0">
+                        <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 shrink-0">
                           <FileText className="h-5 w-5" />
                         </div>
                         <div>
@@ -188,7 +188,7 @@ export function MyRequestsPage() {
                   size="sm"
                   disabled={pagination.page <= 1}
                   onClick={() => fetchRequests(pagination.page - 1, statusFilter)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -200,7 +200,7 @@ export function MyRequestsPage() {
                   size="sm"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => fetchRequests(pagination.page + 1, statusFilter)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>
@@ -213,7 +213,7 @@ export function MyRequestsPage() {
             <p className="text-gray-500 mb-4">Belum ada permohonan</p>
             <Button
               onClick={() => navigate("new-request")}
-              className="bg-green-600 hover:bg-green-700 text-white"
+              className="bg-amber-600 hover:bg-amber-700 text-white"
             >
               <PlusCircle className="h-4 w-4 mr-2" />
               Buat Permohonan Pertama

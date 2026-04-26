@@ -122,7 +122,7 @@ export function MyRequests() {
         </div>
         <Button
           onClick={() => navigate('new-request')}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white shrink-0"
+          className="bg-amber-600 hover:bg-amber-700 text-white shrink-0"
         >
           <Plus className="h-4 w-4 mr-2" />
           Buat Permohonan Baru
@@ -172,7 +172,7 @@ export function MyRequests() {
         <CardContent className="p-0">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+              <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
             </div>
           ) : requests.length === 0 ? (
             <div className="text-center py-12">
@@ -182,7 +182,7 @@ export function MyRequests() {
                 onClick={() => navigate('new-request')}
                 variant="outline"
                 size="sm"
-                className="mt-3 border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                className="mt-3 border-amber-200 text-amber-700 hover:bg-amber-50"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 Buat Permohonan Baru
@@ -233,7 +233,7 @@ export function MyRequests() {
                               e.stopPropagation()
                               navigate('request-detail', { id: request.id })
                             }}
-                            className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                            className="text-amber-600 hover:text-amber-700 hover:bg-amber-50"
                           >
                             <Eye className="h-4 w-4 mr-1" />
                             Detail
@@ -275,7 +275,7 @@ export function MyRequests() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 h-7 px-2"
+                        className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 h-7 px-2"
                       >
                         <Eye className="h-3.5 w-3.5 mr-1" />
                         Detail

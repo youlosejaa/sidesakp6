@@ -100,7 +100,7 @@ export function RequestDetailPage() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+        <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
       </div>
     );
   }
@@ -108,7 +108,7 @@ export function RequestDetailPage() {
   if (error || !request) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Card className="max-w-md border-green-100">
+        <Card className="max-w-md border-amber-100">
           <CardContent className="p-8 text-center">
             <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500 mb-4">
@@ -117,7 +117,7 @@ export function RequestDetailPage() {
             <Button
               onClick={() => navigate("my-requests")}
               variant="outline"
-              className="border-green-200 text-green-700"
+              className="border-amber-200 text-amber-700"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Kembali
@@ -136,14 +136,14 @@ export function RequestDetailPage() {
         <Button
           variant="ghost"
           onClick={() => navigate("my-requests")}
-          className="mb-6 text-gray-600 hover:text-green-700 hover:bg-green-50"
+          className="mb-6 text-gray-600 hover:text-amber-700 hover:bg-amber-50"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Kembali
         </Button>
 
         {/* Header Card */}
-        <Card className="border-green-100 mb-6">
+        <Card className="border-amber-100 mb-6">
           <CardContent className="p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
@@ -158,8 +158,8 @@ export function RequestDetailPage() {
             </div>
 
             {request.documentNumber && (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4">
-                <p className="text-sm text-green-700">
+              <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
+                <p className="text-sm text-amber-700">
                   <span className="font-medium">Nomor Dokumen:</span>{" "}
                   {request.documentNumber}
                 </p>
@@ -168,7 +168,7 @@ export function RequestDetailPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div className="flex items-center gap-2 text-gray-600">
-                <Calendar className="h-4 w-4 text-green-600" />
+                <Calendar className="h-4 w-4 text-amber-600" />
                 <span>
                   Diajukan:{" "}
                   {new Date(request.createdAt).toLocaleDateString("id-ID", {
@@ -179,7 +179,7 @@ export function RequestDetailPage() {
                 </span>
               </div>
               <div className="flex items-center gap-2 text-gray-600">
-                <User className="h-4 w-4 text-green-600" />
+                <User className="h-4 w-4 text-amber-600" />
                 <span>{request.user.name}</span>
               </div>
             </div>
@@ -187,7 +187,7 @@ export function RequestDetailPage() {
         </Card>
 
         {/* Applicant Info */}
-        <Card className="border-green-100 mb-6">
+        <Card className="border-amber-100 mb-6">
           <CardHeader>
             <CardTitle className="text-lg">Data Pemohon</CardTitle>
           </CardHeader>
@@ -225,7 +225,7 @@ export function RequestDetailPage() {
 
         {/* Form Data */}
         {Object.keys(formDataObj).length > 0 && (
-          <Card className="border-green-100 mb-6">
+          <Card className="border-amber-100 mb-6">
             <CardHeader>
               <CardTitle className="text-lg">Data Formulir</CardTitle>
             </CardHeader>
@@ -244,7 +244,7 @@ export function RequestDetailPage() {
 
         {/* Notes & Rejection Reason */}
         {(request.notes || request.rejectionReason) && (
-          <Card className="border-green-100 mb-6">
+          <Card className="border-amber-100 mb-6">
             <CardContent className="p-6 space-y-4">
               {request.rejectionReason && (
                 <div className="bg-red-50 border border-red-200 rounded-lg p-4">
@@ -266,7 +266,7 @@ export function RequestDetailPage() {
 
         {/* Documents */}
         {request.documents.length > 0 && (
-          <Card className="border-green-100 mb-6">
+          <Card className="border-amber-100 mb-6">
             <CardHeader>
               <CardTitle className="text-lg">Dokumen</CardTitle>
             </CardHeader>
@@ -278,7 +278,7 @@ export function RequestDetailPage() {
                     className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
                   >
                     <div className="flex items-center gap-3">
-                      <FileCheck className="h-5 w-5 text-green-600" />
+                      <FileCheck className="h-5 w-5 text-amber-600" />
                       <div>
                         <p className="text-sm font-medium text-gray-700">
                           {doc.originalName}
@@ -294,7 +294,7 @@ export function RequestDetailPage() {
                       variant="ghost"
                       size="sm"
                       onClick={() => window.open(`/api/documents/${doc.id}`, "_blank")}
-                      className="text-green-600 hover:text-green-700"
+                      className="text-amber-600 hover:text-amber-700"
                     >
                       <Download className="h-4 w-4" />
                     </Button>
@@ -306,7 +306,7 @@ export function RequestDetailPage() {
         )}
 
         {/* Status Timeline */}
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardHeader>
             <CardTitle className="text-lg">Riwayat Status</CardTitle>
           </CardHeader>
@@ -315,11 +315,11 @@ export function RequestDetailPage() {
               {request.statusLogs.map((log, idx) => (
                 <div key={log.id} className="flex gap-3">
                   <div className="flex flex-col items-center">
-                    <div className="h-8 w-8 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                      <Clock className="h-4 w-4 text-green-600" />
+                    <div className="h-8 w-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                      <Clock className="h-4 w-4 text-amber-600" />
                     </div>
                     {idx < request.statusLogs.length - 1 && (
-                      <div className="w-px h-full bg-green-200 mt-1" />
+                      <div className="w-px h-full bg-amber-200 mt-1" />
                     )}
                   </div>
                   <div className="pb-4">

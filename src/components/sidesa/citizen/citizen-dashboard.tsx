@@ -79,8 +79,8 @@ export function CitizenDashboard() {
       title: 'Total Permohonan',
       value: stats?.totalRequests || 0,
       icon: FileText,
-      color: 'text-emerald-600',
-      bg: 'bg-emerald-50',
+      color: 'text-amber-600',
+      bg: 'bg-amber-50',
     },
     {
       title: 'Sedang Diproses',
@@ -93,8 +93,8 @@ export function CitizenDashboard() {
       title: 'Selesai',
       value: completedCount,
       icon: CheckCircle2,
-      color: 'text-green-600',
-      bg: 'bg-green-50',
+      color: 'text-amber-600',
+      bg: 'bg-amber-50',
     },
     {
       title: 'Ditolak',
@@ -108,7 +108,7 @@ export function CitizenDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
       </div>
     )
   }
@@ -127,7 +127,7 @@ export function CitizenDashboard() {
         </div>
         <Button
           onClick={() => navigate('new-request')}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white shrink-0"
+          className="bg-amber-600 hover:bg-amber-700 text-white shrink-0"
         >
           <Plus className="h-4 w-4 mr-2" />
           Buat Permohonan Baru
@@ -162,7 +162,7 @@ export function CitizenDashboard() {
               variant="ghost"
               size="sm"
               onClick={() => navigate('my-requests')}
-              className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+              className="text-amber-600 hover:text-amber-700 hover:bg-amber-50"
             >
               Lihat Semua
               <ArrowRight className="h-4 w-4 ml-1" />
@@ -178,7 +178,7 @@ export function CitizenDashboard() {
                 onClick={() => navigate('new-request')}
                 variant="outline"
                 size="sm"
-                className="mt-3 border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+                className="mt-3 border-amber-200 text-amber-700 hover:bg-amber-50"
               >
                 <Plus className="h-4 w-4 mr-1" />
                 Buat Permohonan Pertama

@@ -7,6 +7,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
+  BatikKawungPattern,
+  BatikParangPattern,
+  BatikDivider,
+  BatikCorner,
+  BatikBorderStrip,
+} from "@/components/sidesa/batik-patterns";
+import {
   FileText,
   Home,
   Shield,
@@ -181,9 +188,9 @@ export function LandingPage() {
 
   const getCategoryColor = (cat: string) => {
     const map: Record<string, string> = {
-      info: "bg-blue-100 text-blue-700",
-      news: "bg-amber-100 text-amber-700",
-      announcement: "bg-green-100 text-green-700",
+      info: "bg-amber-100 text-amber-700",
+      news: "bg-green-100 text-green-700",
+      announcement: "bg-amber-100 text-amber-700",
     };
     return map[cat] || "bg-gray-100 text-gray-700";
   };
@@ -200,19 +207,31 @@ export function LandingPage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-green-700 via-green-600 to-emerald-500 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDJ2LTJoMzR6bTAtMzBWMkgydjJoMzR6TTIgMjJoMzR2LTJIMnYyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-30" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36">
+      {/* Hero Section - with kantor kelurahan photo background */}
+      <section className="relative text-white overflow-hidden min-h-[520px] md:min-h-[600px] lg:min-h-[680px] flex items-center">
+        {/* Background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/kantor-kelurahan.png')" }}
+        />
+        {/* Dark overlay with green tint */}
+        <div className="absolute inset-0 bg-gradient-to-r from-green-900/90 via-green-800/80 to-green-900/70" />
+        {/* Batik pattern overlay */}
+        <BatikKawungPattern opacity={0.06} className="text-white" />
+        {/* Batik corner decorations */}
+        <BatikCorner position="top-right" className="opacity-10" />
+        <BatikCorner position="bottom-left" className="opacity-10" />
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-36 w-full">
           <div className="max-w-3xl">
-            <Badge className="bg-green-800/50 text-green-100 border-green-500/30 mb-4 text-sm px-3 py-1">
+            <Badge className="bg-amber-600/80 text-amber-50 border-amber-500/30 mb-4 text-sm px-3 py-1">
               <Landmark className="h-3.5 w-3.5 mr-1.5" />
               Kelurahan Kampung 6 Kota Tarakan
             </Badge>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-lg">
               Sistem Informasi Pelayanan Administrasi Kelurahan Kampung 6 Kota Tarakan
             </h1>
-            <p className="text-green-100 text-lg md:text-xl mb-8 leading-relaxed">
+            <p className="text-green-100 text-lg md:text-xl mb-8 leading-relaxed drop-shadow">
               Layanan administrasi digital yang cepat, mudah, dan transparan.
               Ajukan permohonan layanan kapan saja dan di mana saja.
             </p>
@@ -227,7 +246,7 @@ export function LandingPage() {
                         : "dashboard"
                     )
                   }
-                  className="bg-white text-green-700 hover:bg-green-50 font-semibold text-base px-8"
+                  className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-base px-8 shadow-lg"
                 >
                   <ArrowRight className="h-5 w-5 mr-2" />
                   Ke Dashboard
@@ -237,7 +256,7 @@ export function LandingPage() {
                   <Button
                     size="lg"
                     onClick={() => navigate("login")}
-                    className="bg-white text-green-700 hover:bg-green-50 font-semibold text-base px-8"
+                    className="bg-amber-600 text-white hover:bg-amber-700 font-semibold text-base px-8 shadow-lg"
                   >
                     Masuk
                   </Button>
@@ -245,7 +264,7 @@ export function LandingPage() {
                     size="lg"
                     variant="outline"
                     onClick={() => navigate("register")}
-                    className="bg-white/15 border-white/50 text-white hover:bg-white/25 font-semibold text-base px-8 backdrop-blur-sm"
+                    className="bg-white/15 border-amber-400/50 text-white hover:bg-white/25 font-semibold text-base px-8 backdrop-blur-sm"
                   >
                     Daftar Akun
                   </Button>
@@ -254,11 +273,13 @@ export function LandingPage() {
             </div>
           </div>
         </div>
-        {/* Decorative wave */}
+
+        {/* Batik decorative bottom border */}
         <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <BatikBorderStrip color="amber" className="opacity-50" />
+          <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path
-              d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z"
+              d="M0 100L48 88C96 76 192 52 288 40C384 28 480 28 576 34C672 40 768 52 864 58C960 64 1056 64 1152 58C1248 52 1344 40 1392 34L1440 28V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0Z"
               fill="white"
             />
           </svg>
@@ -266,10 +287,10 @@ export function LandingPage() {
       </section>
 
       {/* Services Section */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-16 md:py-20 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Badge className="bg-green-100 text-green-700 mb-3">Layanan Kami</Badge>
+            <Badge className="bg-amber-100 text-amber-700 mb-3">Layanan Kami</Badge>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
               Jenis Layanan Administrasi
             </h2>
@@ -277,6 +298,7 @@ export function LandingPage() {
               Kelurahan Kampung 6 Kota Tarakan menyediakan berbagai layanan administrasi untuk
               kemudahan masyarakat
             </p>
+            <BatikDivider variant="simple" className="mt-6 max-w-md mx-auto" />
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
@@ -284,7 +306,7 @@ export function LandingPage() {
               ? serviceTypes.map((st) => (
                   <Card
                     key={st.id}
-                    className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-green-100 cursor-pointer"
+                    className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-amber-100 cursor-pointer bg-gradient-to-b from-white to-amber-50/30"
                     onClick={() => {
                       if (session?.user) {
                         navigate("new-request");
@@ -294,7 +316,7 @@ export function LandingPage() {
                     }}
                   >
                     <CardContent className="p-5 md:p-6 text-center">
-                      <div className="mx-auto h-14 w-14 bg-green-50 group-hover:bg-green-100 rounded-xl flex items-center justify-center text-green-600 transition-colors mb-3">
+                      <div className="mx-auto h-14 w-14 bg-amber-50 group-hover:bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 transition-colors mb-3">
                         {serviceIcons[st.code] || defaultServiceIcons}
                       </div>
                       <h3 className="font-semibold text-gray-900 text-sm md:text-base mb-1">
@@ -321,7 +343,7 @@ export function LandingPage() {
                 ].map((s) => (
                   <Card
                     key={s.code}
-                    className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-green-100 cursor-pointer"
+                    className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-amber-100 cursor-pointer bg-gradient-to-b from-white to-amber-50/30"
                     onClick={() => {
                       if (session?.user) {
                         navigate("new-request");
@@ -331,7 +353,7 @@ export function LandingPage() {
                     }}
                   >
                     <CardContent className="p-5 md:p-6 text-center">
-                      <div className="mx-auto h-14 w-14 bg-green-50 group-hover:bg-green-100 rounded-xl flex items-center justify-center text-green-600 transition-colors mb-3">
+                      <div className="mx-auto h-14 w-14 bg-amber-50 group-hover:bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 transition-colors mb-3">
                         {serviceIcons[s.code] || defaultServiceIcons}
                       </div>
                       <h3 className="font-semibold text-gray-900 text-sm md:text-base">
@@ -344,24 +366,29 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Batik divider between sections */}
+      <BatikDivider variant="kawung" />
+
       {/* Statistics Section */}
-      <section className="py-16 md:py-20 bg-green-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-amber-50/50 to-green-50/50 relative">
+        <BatikParangPattern opacity={0.04} className="text-green-900" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Badge className="bg-green-200 text-green-800 mb-3">Statistik</Badge>
+            <Badge className="bg-green-100 text-green-700 mb-3">Statistik</Badge>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
               Data Pelayanan Kami
             </h2>
             <p className="text-gray-500">Transparansi pelayanan administrasi kelurahan</p>
+            <BatikDivider variant="simple" className="mt-6 max-w-md mx-auto" />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            <Card className="border-green-200 bg-white">
+            <Card className="border-amber-200 bg-white shadow-sm">
               <CardContent className="p-6 text-center">
-                <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-3">
                   <FileText className="h-6 w-6" />
                 </div>
-                <p className="text-3xl font-bold text-green-700">
+                <p className="text-3xl font-bold text-amber-700">
                   {statsVisible ? (
                     <AnimatedCounter target={stats?.totalRequests || 0} />
                   ) : (
@@ -372,12 +399,12 @@ export function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-green-200 bg-white">
+            <Card className="border-green-200 bg-white shadow-sm">
               <CardContent className="p-6 text-center">
-                <div className="mx-auto h-12 w-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
                   <CheckCircle className="h-6 w-6" />
                 </div>
-                <p className="text-3xl font-bold text-emerald-700">
+                <p className="text-3xl font-bold text-green-700">
                   {statsVisible ? (
                     <AnimatedCounter
                       target={
@@ -393,12 +420,12 @@ export function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-green-200 bg-white">
+            <Card className="border-amber-200 bg-white shadow-sm">
               <CardContent className="p-6 text-center">
-                <div className="mx-auto h-12 w-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-3">
                   <Users className="h-6 w-6" />
                 </div>
-                <p className="text-3xl font-bold text-blue-700">
+                <p className="text-3xl font-bold text-amber-700">
                   {statsVisible ? (
                     <AnimatedCounter target={stats?.totalUsers || 0} />
                   ) : (
@@ -409,12 +436,12 @@ export function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-green-200 bg-white">
+            <Card className="border-green-200 bg-white shadow-sm">
               <CardContent className="p-6 text-center">
-                <div className="mx-auto h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
                   <Clock className="h-6 w-6" />
                 </div>
-                <p className="text-3xl font-bold text-amber-700">
+                <p className="text-3xl font-bold text-green-700">
                   {statsVisible ? (
                     <AnimatedCounter
                       target={
@@ -434,13 +461,16 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Batik divider */}
+      <BatikDivider variant="parang" />
+
       {/* Announcements Section */}
       {announcements.length > 0 && (
-        <section className="py-16 md:py-20 bg-white">
+        <section className="py-16 md:py-20 bg-white relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-12">
               <div>
-                <Badge className="bg-green-100 text-green-700 mb-3">Pengumuman</Badge>
+                <Badge className="bg-amber-100 text-amber-700 mb-3">Pengumuman</Badge>
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
                   Pengumuman Terbaru
                 </h2>
@@ -448,7 +478,7 @@ export function LandingPage() {
               <Button
                 variant="outline"
                 onClick={() => navigate("announcements")}
-                className="border-green-200 text-green-700 hover:bg-green-50"
+                className="border-amber-200 text-amber-700 hover:bg-amber-50"
               >
                 Lihat Semua
                 <ArrowRight className="h-4 w-4 ml-1" />
@@ -459,7 +489,7 @@ export function LandingPage() {
               {announcements.map((ann) => (
                 <Card
                   key={ann.id}
-                  className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-green-50"
+                  className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-amber-100 bg-gradient-to-b from-white to-amber-50/20"
                   onClick={() =>
                     navigate("announcement-detail", { id: ann.id })
                   }
@@ -483,7 +513,7 @@ export function LandingPage() {
                     <p className="text-sm text-gray-500 line-clamp-3">
                       {ann.content}
                     </p>
-                    <div className="mt-4 flex items-center text-green-600 text-sm font-medium">
+                    <div className="mt-4 flex items-center text-amber-600 text-sm font-medium">
                       Baca selengkapnya
                       <ArrowRight className="h-4 w-4 ml-1" />
                     </div>
@@ -496,10 +526,13 @@ export function LandingPage() {
       )}
 
       {/* Vision & Mission Section */}
-      <section className="py-16 md:py-20 bg-green-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 md:py-20 bg-gradient-to-b from-green-50 to-amber-50/30 relative">
+        <BatikKawungPattern opacity={0.03} className="text-green-900" />
+        <BatikCorner position="top-right" className="opacity-[0.06]" />
+        <BatikCorner position="bottom-left" className="opacity-[0.06]" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Badge className="bg-green-200 text-green-800 mb-3">Tentang Kami</Badge>
+            <Badge className="bg-amber-100 text-amber-700 mb-3">Tentang Kami</Badge>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
               Visi & Misi
             </h2>
@@ -509,14 +542,16 @@ export function LandingPage() {
               {villageProfile?.regency || "Kota Tarakan"},{" "}
               {villageProfile?.province || "Kalimantan Utara"}
             </p>
+            <BatikDivider variant="simple" className="mt-6 max-w-md mx-auto" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {/* Visi */}
-            <Card className="border-green-200">
+            <Card className="border-amber-200 shadow-sm overflow-hidden relative">
+              <BatikBorderStrip color="amber" className="opacity-30" />
               <CardContent className="p-6 md:p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                  <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                     <Eye className="h-5 w-5" />
                   </div>
                   <h3 className="text-xl font-bold text-gray-900">Visi</h3>
@@ -529,7 +564,8 @@ export function LandingPage() {
             </Card>
 
             {/* Misi */}
-            <Card className="border-green-200">
+            <Card className="border-green-200 shadow-sm overflow-hidden relative">
+              <BatikBorderStrip color="green" className="opacity-30" />
               <CardContent className="p-6 md:p-8">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
@@ -541,7 +577,7 @@ export function LandingPage() {
                   {missionItems.length > 0 ? (
                     missionItems.map((item: string, idx: number) => (
                       <li key={idx} className="flex items-start gap-2 text-gray-700">
-                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
                           {idx + 1}
                         </span>
                         <span className="leading-relaxed">{item}</span>
@@ -550,25 +586,25 @@ export function LandingPage() {
                   ) : (
                     <>
                       <li className="flex items-start gap-2 text-gray-700">
-                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
                           1
                         </span>
                         <span>Meningkatkan kualitas pelayanan publik</span>
                       </li>
                       <li className="flex items-start gap-2 text-gray-700">
-                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
                           2
                         </span>
                         <span>Mengembangkan sistem administrasi digital</span>
                       </li>
                       <li className="flex items-start gap-2 text-gray-700">
-                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
                           3
                         </span>
                         <span>Meningkatkan partisipasi masyarakat</span>
                       </li>
                       <li className="flex items-start gap-2 text-gray-700">
-                        <span className="bg-green-100 text-green-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2 py-0.5 rounded shrink-0 mt-0.5">
                           4
                         </span>
                         <span>Mewujudkan tata kelola yang transparan</span>
@@ -582,23 +618,27 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Batik divider */}
+      <BatikDivider variant="kawung" />
+
       {/* Contact Section */}
-      <section className="py-16 md:py-20 bg-white">
+      <section className="py-16 md:py-20 bg-white relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <Badge className="bg-green-100 text-green-700 mb-3">Kontak</Badge>
+            <Badge className="bg-amber-100 text-amber-700 mb-3">Kontak</Badge>
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
               Hubungi Kami
             </h2>
             <p className="text-gray-500">
               Jangan ragu untuk menghubungi kami jika membutuhkan bantuan
             </p>
+            <BatikDivider variant="simple" className="mt-6 max-w-md mx-auto" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-            <Card className="border-green-100 text-center">
+            <Card className="border-amber-100 text-center shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
-                <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-3">
                   <MapPin className="h-6 w-6" />
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1">Alamat</h3>
@@ -609,7 +649,7 @@ export function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-green-100 text-center">
+            <Card className="border-amber-100 text-center shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
                   <Phone className="h-6 w-6" />
@@ -621,9 +661,9 @@ export function LandingPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-green-100 text-center">
+            <Card className="border-amber-100 text-center shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
-                <div className="mx-auto h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-3">
+                <div className="mx-auto h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-3">
                   <Mail className="h-6 w-6" />
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
@@ -638,13 +678,24 @@ export function LandingPage() {
 
       {/* CTA Section */}
       {!session?.user && (
-        <section className="py-16 md:py-20 bg-gradient-to-r from-green-600 to-emerald-600 text-white">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <TrendingUp className="h-12 w-12 mx-auto mb-4 text-green-200" />
+        <section className="relative py-16 md:py-20 text-white overflow-hidden">
+          {/* Background image */}
+          <div
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: "url('/images/kantor-kelurahan.png')" }}
+          />
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-r from-green-800/95 via-amber-900/90 to-green-800/95" />
+          {/* Batik pattern */}
+          <BatikKawungPattern opacity={0.05} className="text-white" />
+          <BatikBorderStrip color="amber" className="absolute top-0 left-0 right-0 opacity-40" />
+
+          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <TrendingUp className="h-12 w-12 mx-auto mb-4 text-amber-300" />
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
               Mulai Gunakan Layanan Digital Sekarang
             </h2>
-            <p className="text-green-100 mb-8 text-lg">
+            <p className="text-amber-100 mb-8 text-lg">
               Daftar akun untuk mengakses seluruh layanan administrasi kelurahan
               secara online
             </p>
@@ -652,7 +703,7 @@ export function LandingPage() {
               <Button
                 size="lg"
                 onClick={() => navigate("register")}
-                className="bg-white text-green-700 hover:bg-green-50 font-semibold px-8"
+                className="bg-amber-600 text-white hover:bg-amber-700 font-semibold px-8 shadow-lg"
               >
                 Daftar Sekarang
               </Button>
@@ -660,7 +711,7 @@ export function LandingPage() {
                 size="lg"
                 variant="outline"
                 onClick={() => navigate("login")}
-                className="bg-white/15 border-white/50 text-white hover:bg-white/25 px-8 backdrop-blur-sm"
+                className="bg-white/15 border-amber-400/50 text-white hover:bg-white/25 px-8 backdrop-blur-sm"
               >
                 Sudah Punya Akun? Masuk
               </Button>

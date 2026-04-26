@@ -143,7 +143,7 @@ export function AdminUsersPage() {
           </div>
           <Dialog open={showAddDialog} onOpenChange={setShowAddDialog}>
             <DialogTrigger asChild>
-              <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Button className="bg-amber-600 hover:bg-amber-700 text-white">
                 <PlusCircle className="h-4 w-4 mr-2" />
                 Tambah Pengguna
               </Button>
@@ -227,7 +227,7 @@ export function AdminUsersPage() {
                 <Button
                   onClick={handleAddUser}
                   disabled={adding || !addForm.name || !addForm.email || !addForm.password}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white"
+                  className="w-full bg-amber-600 hover:bg-amber-700 text-white"
                 >
                   {adding ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : null}
                   Tambah Pengguna
@@ -244,23 +244,23 @@ export function AdminUsersPage() {
             placeholder="Cari pengguna..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 border-green-200 focus:border-green-500 focus:ring-green-500"
+            className="pl-9 border-amber-200 focus:border-amber-500 focus:ring-amber-500"
           />
         </div>
 
         {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
           </div>
         ) : users.length > 0 ? (
           <>
             <div className="space-y-3">
               {users.map((user) => (
-                <Card key={user.id} className="border-green-50">
+                <Card key={user.id} className="border-amber-50">
                   <CardContent className="p-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-semibold text-sm">
+                      <div className="h-10 w-10 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 font-semibold text-sm">
                         {user.name
                           .split(" ")
                           .map((n) => n[0])
@@ -275,7 +275,7 @@ export function AdminUsersPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       {user.role === "admin" ? (
-                        <Badge className="bg-green-100 text-green-700">
+                        <Badge className="bg-amber-100 text-amber-700">
                           <ShieldCheck className="h-3 w-3 mr-1" />
                           Admin
                         </Badge>
@@ -309,7 +309,7 @@ export function AdminUsersPage() {
                   size="sm"
                   disabled={pagination.page <= 1}
                   onClick={() => fetchUsers(pagination.page - 1, search)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -321,7 +321,7 @@ export function AdminUsersPage() {
                   size="sm"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => fetchUsers(pagination.page + 1, search)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>

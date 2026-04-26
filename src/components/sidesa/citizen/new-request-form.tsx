@@ -289,8 +289,8 @@ export function NewRequestForm() {
   if (submittedId) {
     return (
       <div className="max-w-lg mx-auto text-center py-12">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-50 mb-6">
-          <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-50 mb-6">
+          <CheckCircle2 className="h-8 w-8 text-amber-600" />
         </div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">Permohonan Berhasil Dikirim!</h2>
         <p className="text-gray-500 mb-4">
@@ -298,12 +298,12 @@ export function NewRequestForm() {
         </p>
         <div className="bg-gray-50 rounded-lg p-4 mb-6">
           <p className="text-sm text-gray-500">ID Permohonan</p>
-          <p className="text-lg font-bold text-emerald-700">{submittedRequestId}</p>
+          <p className="text-lg font-bold text-amber-700">{submittedRequestId}</p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Button
             onClick={() => navigate('request-detail', { id: submittedId })}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             <FileText className="h-4 w-4 mr-2" />
             Lihat Detail
@@ -311,7 +311,7 @@ export function NewRequestForm() {
           <Button
             variant="outline"
             onClick={() => navigate('my-requests')}
-            className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+            className="border-amber-200 text-amber-700 hover:bg-amber-50"
           >
             Lihat Semua Permohonan
           </Button>
@@ -354,9 +354,9 @@ export function NewRequestForm() {
                 <div
                   className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-colors ${
                     index < currentStep
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-amber-600 text-white'
                       : index === currentStep
-                        ? 'bg-emerald-600 text-white ring-4 ring-emerald-100'
+                        ? 'bg-amber-600 text-white ring-4 ring-amber-100'
                         : 'bg-gray-100 text-gray-400'
                   }`}
                 >
@@ -368,7 +368,7 @@ export function NewRequestForm() {
                 </div>
                 <span
                   className={`text-[10px] sm:text-xs font-medium text-center leading-tight ${
-                    index <= currentStep ? 'text-emerald-700' : 'text-gray-400'
+                    index <= currentStep ? 'text-amber-700' : 'text-gray-400'
                   }`}
                 >
                   {title}
@@ -397,7 +397,7 @@ export function NewRequestForm() {
           <CardContent className="space-y-4">
             {loadingTypes ? (
               <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+                <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
               </div>
             ) : (
               <>
@@ -424,7 +424,7 @@ export function NewRequestForm() {
                 </div>
 
                 {selectedServiceType && (
-                  <div className="bg-emerald-50/50 border border-emerald-100 rounded-lg p-4 space-y-3">
+                  <div className="bg-amber-50/50 border border-amber-100 rounded-lg p-4 space-y-3">
                     <div>
                       <h4 className="font-semibold text-gray-900">
                         {selectedServiceType.name}
@@ -551,7 +551,7 @@ export function NewRequestForm() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div
-              className="border-2 border-dashed border-gray-200 rounded-lg p-6 sm:p-8 text-center hover:border-emerald-300 hover:bg-emerald-50/30 transition-colors cursor-pointer"
+              className="border-2 border-dashed border-gray-200 rounded-lg p-6 sm:p-8 text-center hover:border-amber-300 hover:bg-amber-50/30 transition-colors cursor-pointer"
               onDrop={handleDrop}
               onDragOver={handleDragOver}
               onClick={() => {
@@ -595,9 +595,9 @@ export function NewRequestForm() {
                       )}
                     </div>
                     {uf.uploaded ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+                      <CheckCircle2 className="h-5 w-5 text-amber-600 shrink-0" />
                     ) : uf.uploading ? (
-                      <Loader2 className="h-5 w-5 animate-spin text-emerald-600 shrink-0" />
+                      <Loader2 className="h-5 w-5 animate-spin text-amber-600 shrink-0" />
                     ) : (
                       <Button
                         variant="ghost"
@@ -638,7 +638,7 @@ export function NewRequestForm() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setCurrentStep(0)}
-                  className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 h-7 px-2"
+                  className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 h-7 px-2"
                 >
                   <Pencil className="h-3.5 w-3.5 mr-1" />
                   Ubah
@@ -658,7 +658,7 @@ export function NewRequestForm() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setCurrentStep(1)}
-                  className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 h-7 px-2"
+                  className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 h-7 px-2"
                 >
                   <Pencil className="h-3.5 w-3.5 mr-1" />
                   Ubah
@@ -698,7 +698,7 @@ export function NewRequestForm() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setCurrentStep(2)}
-                  className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 h-7 px-2"
+                  className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 h-7 px-2"
                 >
                   <Pencil className="h-3.5 w-3.5 mr-1" />
                   Ubah
@@ -751,7 +751,7 @@ export function NewRequestForm() {
         {currentStep < 3 ? (
           <Button
             onClick={handleNext}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             Selanjutnya
             <ArrowRight className="h-4 w-4 ml-2" />
@@ -760,7 +760,7 @@ export function NewRequestForm() {
           <Button
             onClick={handleSubmit}
             disabled={submitting}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             {submitting ? (
               <>

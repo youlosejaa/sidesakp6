@@ -331,7 +331,7 @@ export default function RequestManagement() {
               variant="ghost"
               size="sm"
               onClick={() => fetchRequests(pagination.page)}
-              className="text-emerald-600"
+              className="text-amber-600"
             >
               <RefreshCw className="h-4 w-4" />
             </Button>
@@ -339,7 +339,7 @@ export default function RequestManagement() {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+              <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
             </div>
           ) : requests.length > 0 ? (
             <>
@@ -403,7 +403,7 @@ export default function RequestManagement() {
                               onClick={() =>
                                 navigate('request-detail', { id: req.id })
                               }
-                              className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                              className="text-amber-600 hover:text-amber-700 hover:bg-amber-50"
                               title="Detail"
                             >
                               <Eye className="h-4 w-4" />
@@ -557,7 +557,7 @@ export default function RequestManagement() {
             <Button
               onClick={handleStatusUpdate}
               disabled={!newStatus || updatingStatus}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-amber-600 hover:bg-amber-700 text-white"
             >
               {updatingStatus && (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

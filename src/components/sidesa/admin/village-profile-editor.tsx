@@ -206,7 +206,7 @@ export default function VillageProfileEditor() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
       </div>
     )
   }
@@ -227,7 +227,7 @@ export default function VillageProfileEditor() {
           <Button
             variant="outline"
             onClick={() => setShowPreview(!showPreview)}
-            className="text-emerald-600 border-emerald-200 hover:bg-emerald-50"
+            className="text-amber-600 border-amber-200 hover:bg-amber-50"
           >
             <Eye className="h-4 w-4 mr-2" />
             {showPreview ? 'Tutup Preview' : 'Preview'}
@@ -235,7 +235,7 @@ export default function VillageProfileEditor() {
           <Button
             onClick={handleSave}
             disabled={saving}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -254,7 +254,7 @@ export default function VillageProfileEditor() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Building className="h-4 w-4 text-emerald-600" />
+                <Building className="h-4 w-4 text-amber-600" />
                 Informasi Desa
               </CardTitle>
             </CardHeader>
@@ -308,7 +308,7 @@ export default function VillageProfileEditor() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Target className="h-4 w-4 text-emerald-600" />
+                <Target className="h-4 w-4 text-amber-600" />
                 Visi & Misi
               </CardTitle>
             </CardHeader>
@@ -331,7 +331,7 @@ export default function VillageProfileEditor() {
                     variant="outline"
                     size="sm"
                     onClick={addMissionItem}
-                    className="text-emerald-600 border-emerald-200 hover:bg-emerald-50 h-7"
+                    className="text-amber-600 border-amber-200 hover:bg-amber-50 h-7"
                   >
                     <Plus className="h-3 w-3 mr-1" />
                     Tambah
@@ -372,7 +372,7 @@ export default function VillageProfileEditor() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <History className="h-4 w-4 text-emerald-600" />
+                <History className="h-4 w-4 text-amber-600" />
                 Sejarah
               </CardTitle>
             </CardHeader>
@@ -392,7 +392,7 @@ export default function VillageProfileEditor() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Building className="h-4 w-4 text-emerald-600" />
+                <Building className="h-4 w-4 text-amber-600" />
                 Struktur Organisasi
               </CardTitle>
             </CardHeader>
@@ -416,7 +416,7 @@ export default function VillageProfileEditor() {
           <Card className="border-0 shadow-sm">
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
-                <Phone className="h-4 w-4 text-emerald-600" />
+                <Phone className="h-4 w-4 text-amber-600" />
                 Kontak & Kepala Desa
               </CardTitle>
             </CardHeader>
@@ -490,17 +490,17 @@ export default function VillageProfileEditor() {
             <Card className="border-0 shadow-sm">
               <CardHeader className="pb-3">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Eye className="h-4 w-4 text-emerald-600" />
+                  <Eye className="h-4 w-4 text-amber-600" />
                   Preview Profil Desa
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Village Info */}
-                <div className="text-center p-4 bg-emerald-50 rounded-lg">
-                  <h2 className="text-xl font-bold text-emerald-800">
+                <div className="text-center p-4 bg-amber-50 rounded-lg">
+                  <h2 className="text-xl font-bold text-amber-800">
                     {form.villageName || 'Nama Desa'}
                   </h2>
-                  <p className="text-sm text-emerald-600 mt-1">
+                  <p className="text-sm text-amber-600 mt-1">
                     {[form.district, form.regency, form.province]
                       .filter(Boolean)
                       .join(', ') || 'Belum diisi'}
@@ -528,7 +528,7 @@ export default function VillageProfileEditor() {
                 {form.vision && (
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                      <Target className="h-4 w-4 text-emerald-600" />
+                      <Target className="h-4 w-4 text-amber-600" />
                       Visi
                     </h3>
                     <p className="text-sm text-gray-600 italic">
@@ -541,7 +541,7 @@ export default function VillageProfileEditor() {
                 {form.missionItems.some((m) => m.trim()) && (
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                      <Target className="h-4 w-4 text-emerald-600" />
+                      <Target className="h-4 w-4 text-amber-600" />
                       Misi
                     </h3>
                     <ol className="list-decimal list-inside space-y-1">
@@ -562,7 +562,7 @@ export default function VillageProfileEditor() {
                     <Separator />
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                        <History className="h-4 w-4 text-emerald-600" />
+                        <History className="h-4 w-4 text-amber-600" />
                         Sejarah
                       </h3>
                       <p className="text-sm text-gray-600 whitespace-pre-wrap">
@@ -578,7 +578,7 @@ export default function VillageProfileEditor() {
                     <Separator />
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-emerald-600" />
+                        <MapPin className="h-4 w-4 text-amber-600" />
                         Kontak
                       </h3>
                       <div className="space-y-1 text-sm text-gray-600">

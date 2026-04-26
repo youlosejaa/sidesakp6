@@ -197,7 +197,7 @@ export function RequestDetail() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
       </div>
     )
   }
@@ -211,7 +211,7 @@ export function RequestDetail() {
         <Button
           variant="outline"
           onClick={() => navigate(isAdmin ? 'admin-requests' : 'my-requests')}
-          className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+          className="border-amber-200 text-amber-700 hover:bg-amber-50"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Kembali ke Daftar
@@ -283,7 +283,7 @@ export function RequestDetail() {
             {request.documentNumber && (
               <div>
                 <span className="text-gray-500">Nomor Dokumen</span>
-                <p className="font-semibold text-emerald-700">{request.documentNumber}</p>
+                <p className="font-semibold text-amber-700">{request.documentNumber}</p>
               </div>
             )}
             <div>
@@ -334,9 +334,9 @@ export function RequestDetail() {
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center border-2 ${
                       isCurrent
-                        ? 'bg-emerald-600 border-emerald-600 text-white'
+                        ? 'bg-amber-600 border-amber-600 text-white'
                         : reached
-                          ? 'bg-emerald-100 border-emerald-400 text-emerald-600'
+                          ? 'bg-amber-100 border-amber-400 text-amber-600'
                           : 'bg-white border-gray-200 text-gray-300'
                     }`}
                   >
@@ -345,7 +345,7 @@ export function RequestDetail() {
                   <p
                     className={`text-xs font-medium mt-2 ${
                       isCurrent
-                        ? 'text-emerald-700'
+                        ? 'text-amber-700'
                         : reached
                           ? 'text-gray-700'
                           : 'text-gray-400'
@@ -382,23 +382,23 @@ export function RequestDetail() {
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center border-2 shrink-0 ${
                         isCurrent
-                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          ? 'bg-amber-600 border-amber-600 text-white'
                           : reached
-                            ? 'bg-emerald-100 border-emerald-400 text-emerald-600'
+                            ? 'bg-amber-100 border-amber-400 text-amber-600'
                             : 'bg-white border-gray-200 text-gray-300'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                     </div>
                     {index < timelineItems.length - 1 && (
-                      <div className={`w-0.5 h-8 ${reached ? 'bg-emerald-300' : 'bg-gray-200'}`} />
+                      <div className={`w-0.5 h-8 ${reached ? 'bg-amber-300' : 'bg-gray-200'}`} />
                     )}
                   </div>
                   <div className="pb-4">
                     <p
                       className={`text-sm font-medium ${
                         isCurrent
-                          ? 'text-emerald-700'
+                          ? 'text-amber-700'
                           : reached
                             ? 'text-gray-700'
                             : 'text-gray-400'
@@ -491,7 +491,7 @@ export function RequestDetail() {
                     variant="ghost"
                     size="sm"
                     onClick={() => window.open(`/api/documents/${doc.id}`, '_blank')}
-                    className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 shrink-0"
+                    className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 shrink-0"
                   >
                     <Download className="h-4 w-4" />
                   </Button>
@@ -502,13 +502,13 @@ export function RequestDetail() {
 
           {/* Result Document Download */}
           {(request.status === 'completed' || request.status === 'collected') && hasResultDoc && (
-            <div className="mt-4 p-4 bg-emerald-50 border border-emerald-100 rounded-lg">
+            <div className="mt-4 p-4 bg-amber-50 border border-amber-100 rounded-lg">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 className="h-6 w-6 text-emerald-600" />
+                  <CheckCircle2 className="h-6 w-6 text-amber-600" />
                   <div>
-                    <p className="font-semibold text-emerald-800">Dokumen Hasil Tersedia</p>
-                    <p className="text-sm text-emerald-600">
+                    <p className="font-semibold text-amber-800">Dokumen Hasil Tersedia</p>
+                    <p className="text-sm text-amber-600">
                       Dokumen telah selesai dan siap diunduh
                     </p>
                   </div>
@@ -520,7 +520,7 @@ export function RequestDetail() {
                       window.open(`/api/documents/${resultDoc.id}`, '_blank')
                     }
                   }}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white shrink-0"
+                  className="bg-amber-600 hover:bg-amber-700 text-white shrink-0"
                 >
                   <Download className="h-4 w-4 mr-2" />
                   Unduh
@@ -533,7 +533,7 @@ export function RequestDetail() {
 
       {/* Admin: Status Update */}
       {isAdmin && request.status !== 'collected' && request.status !== 'rejected' && (
-        <Card className="border-0 shadow-sm border-t-2 border-t-emerald-500">
+        <Card className="border-0 shadow-sm border-t-2 border-t-amber-500">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg">Perbarui Status</CardTitle>
           </CardHeader>
@@ -587,7 +587,7 @@ export function RequestDetail() {
             <Button
               onClick={handleStatusUpdate}
               disabled={!adminStatus || updating || (adminStatus === 'rejected' && !adminRejectionReason)}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-amber-600 hover:bg-amber-700 text-white"
             >
               {updating ? (
                 <>

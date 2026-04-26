@@ -5,6 +5,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
+  BatikDivider,
+  BatikBorderStrip,
+  BatikCorner,
+  BatikKawungPattern,
+} from "@/components/sidesa/batik-patterns";
+import {
   Landmark,
   Eye,
   Target,
@@ -87,7 +93,7 @@ export function VillageProfilePage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="mx-auto h-16 w-16 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl flex items-center justify-center mb-4 shadow-md">
             <Landmark className="h-8 w-8 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-2">
@@ -98,20 +104,22 @@ export function VillageProfilePage() {
             {profile?.regency || "Kota Tarakan"},{" "}
             {profile?.province || "Kalimantan Utara"}
           </p>
+          <BatikDivider variant="simple" className="mt-6 max-w-md mx-auto" />
         </div>
 
         {/* Location Card */}
-        <Card className="border-green-200 mb-6">
+        <Card className="border-amber-200 mb-6 shadow-sm overflow-hidden relative">
+          <BatikBorderStrip color="amber" className="opacity-30" />
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+              <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                 <Building2 className="h-5 w-5" />
               </div>
               <h2 className="text-xl font-bold text-gray-900">Informasi Wilayah</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-green-600 mt-1 shrink-0" />
+                <MapPin className="h-4 w-4 text-amber-600 mt-1 shrink-0" />
                 <div>
                   <p className="text-xs text-gray-400">Alamat</p>
                   <p className="text-sm text-gray-700">
@@ -120,7 +128,7 @@ export function VillageProfilePage() {
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Phone className="h-4 w-4 text-green-600 mt-1 shrink-0" />
+                <Phone className="h-4 w-4 text-amber-600 mt-1 shrink-0" />
                 <div>
                   <p className="text-xs text-gray-400">Telepon</p>
                   <p className="text-sm text-gray-700">
@@ -129,7 +137,7 @@ export function VillageProfilePage() {
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Mail className="h-4 w-4 text-green-600 mt-1 shrink-0" />
+                <Mail className="h-4 w-4 text-amber-600 mt-1 shrink-0" />
                 <div>
                   <p className="text-xs text-gray-400">Email</p>
                   <p className="text-sm text-gray-700">
@@ -139,7 +147,7 @@ export function VillageProfilePage() {
               </div>
               {profile?.headName && (
                 <div className="flex items-start gap-2">
-                  <User className="h-4 w-4 text-green-600 mt-1 shrink-0" />
+                  <User className="h-4 w-4 text-amber-600 mt-1 shrink-0" />
                   <div>
                     <p className="text-xs text-gray-400">Kepala Kelurahan</p>
                     <p className="text-sm text-gray-700">{profile.headName}</p>
@@ -154,10 +162,11 @@ export function VillageProfilePage() {
         </Card>
 
         {/* Visi */}
-        <Card className="border-green-200 mb-6">
+        <Card className="border-amber-200 mb-6 shadow-sm overflow-hidden relative">
+          <BatikBorderStrip color="amber" className="opacity-30" />
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+              <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                 <Eye className="h-5 w-5" />
               </div>
               <h2 className="text-xl font-bold text-gray-900">Visi</h2>
@@ -170,7 +179,8 @@ export function VillageProfilePage() {
         </Card>
 
         {/* Misi */}
-        <Card className="border-green-200 mb-6">
+        <Card className="border-green-200 mb-6 shadow-sm overflow-hidden relative">
+          <BatikBorderStrip color="green" className="opacity-30" />
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
@@ -182,7 +192,7 @@ export function VillageProfilePage() {
               {missionItems.length > 0 ? (
                 missionItems.map((item: string, idx: number) => (
                   <li key={idx} className="flex items-start gap-3">
-                    <span className="bg-green-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="bg-amber-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                       {idx + 1}
                     </span>
                     <span className="text-gray-700 leading-relaxed">{item}</span>
@@ -198,7 +208,7 @@ export function VillageProfilePage() {
                     "Membangun infrastruktur kelurahan yang berkelanjutan",
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3">
-                      <span className="bg-green-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="bg-amber-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">
                         {idx + 1}
                       </span>
                       <span className="text-gray-700 leading-relaxed">{item}</span>
@@ -212,10 +222,11 @@ export function VillageProfilePage() {
 
         {/* Sejarah */}
         {(profile?.history || !profile) && (
-          <Card className="border-green-200 mb-6">
+          <Card className="border-amber-200 mb-6 shadow-sm overflow-hidden relative">
+            <BatikBorderStrip color="amber" className="opacity-30" />
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                   <BookOpen className="h-5 w-5" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900">Sejarah</h2>
@@ -230,7 +241,8 @@ export function VillageProfilePage() {
 
         {/* Struktur Organisasi */}
         {profile?.organizationChart && (
-          <Card className="border-green-200 mb-6">
+          <Card className="border-green-200 mb-6 shadow-sm overflow-hidden relative">
+            <BatikBorderStrip color="green" className="opacity-30" />
             <CardContent className="p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
@@ -247,7 +259,7 @@ export function VillageProfilePage() {
                         <ul className="space-y-2">
                           {org.map((item: string, idx: number) => (
                             <li key={idx} className="flex items-center gap-2">
-                              <Badge className="bg-green-100 text-green-700 text-xs">
+                              <Badge className="bg-amber-100 text-amber-700 text-xs">
                                 {idx + 1}
                               </Badge>
                               <span>{item}</span>
@@ -267,31 +279,32 @@ export function VillageProfilePage() {
         )}
 
         {/* Contact Info */}
-        <Card className="border-green-200">
+        <Card className="border-amber-200 shadow-sm overflow-hidden relative">
+          <BatikBorderStrip color="amber" className="opacity-30" />
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+              <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                 <Phone className="h-5 w-5" />
               </div>
               <h2 className="text-xl font-bold text-gray-900">Hubungi Kami</h2>
             </div>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-green-600 shrink-0" />
+                <MapPin className="h-5 w-5 text-amber-600 shrink-0" />
                 <span className="text-gray-700">
                   {profile?.address || "Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara"}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-green-600 shrink-0" />
+                <Phone className="h-5 w-5 text-amber-600 shrink-0" />
                 <span className="text-gray-700">
                   {profile?.phone || "(021) 1234-5678"}
                 </span>
               </div>
               <Separator />
               <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-green-600 shrink-0" />
+                <Mail className="h-5 w-5 text-amber-600 shrink-0" />
                 <span className="text-gray-700">
                   {profile?.email || "kelurahan.kampung6@tarakankota.go.id"}
                 </span>

@@ -73,7 +73,7 @@ export function DashboardPage() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+        <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
       </div>
     );
   }
@@ -94,11 +94,11 @@ export function DashboardPage() {
         {/* Quick Actions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
           <Card
-            className="border-green-200 cursor-pointer hover:shadow-md transition-shadow"
+            className="border-amber-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("new-request")}
           >
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+              <div className="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
                 <PlusCircle className="h-6 w-6" />
               </div>
               <div>
@@ -108,7 +108,7 @@ export function DashboardPage() {
             </CardContent>
           </Card>
           <Card
-            className="border-green-200 cursor-pointer hover:shadow-md transition-shadow"
+            className="border-amber-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("my-requests")}
           >
             <CardContent className="p-5 flex items-center gap-4">
@@ -125,10 +125,10 @@ export function DashboardPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Card className="border-green-100">
+          <Card className="border-amber-100">
             <CardContent className="p-4 text-center">
-              <FileText className="h-5 w-5 text-green-600 mx-auto mb-2" />
-              <p className="text-2xl font-bold text-green-700">
+              <FileText className="h-5 w-5 text-amber-600 mx-auto mb-2" />
+              <p className="text-2xl font-bold text-amber-700">
                 {stats?.totalRequests || 0}
               </p>
               <p className="text-xs text-gray-500">Total Permohonan</p>
@@ -167,14 +167,14 @@ export function DashboardPage() {
         </div>
 
         {/* Recent Requests */}
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-lg font-semibold">Permohonan Terbaru</CardTitle>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate("my-requests")}
-              className="text-green-600 hover:text-green-700"
+              className="text-amber-600 hover:text-amber-700"
             >
               Lihat Semua
               <ArrowRight className="h-4 w-4 ml-1" />
@@ -186,11 +186,11 @@ export function DashboardPage() {
                 {recentRequests.map((req) => (
                   <div
                     key={req.id}
-                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-green-50 transition-colors cursor-pointer"
+                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-amber-50 transition-colors cursor-pointer"
                     onClick={() => navigate("request-detail", { id: req.id })}
                   >
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                      <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                         <FileText className="h-5 w-5" />
                       </div>
                       <div>
@@ -221,7 +221,7 @@ export function DashboardPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => navigate("new-request")}
-                  className="mt-3 border-green-200 text-green-700"
+                  className="mt-3 border-amber-200 text-amber-700"
                 >
                   Buat Permohonan Pertama
                 </Button>

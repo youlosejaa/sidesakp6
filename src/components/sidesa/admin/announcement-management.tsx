@@ -69,7 +69,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 const CATEGORY_COLORS: Record<string, string> = {
   info: 'bg-blue-100 text-blue-800',
   news: 'bg-amber-100 text-amber-800',
-  announcement: 'bg-emerald-100 text-emerald-800',
+  announcement: 'bg-amber-100 text-amber-800',
 }
 
 export default function AnnouncementManagement() {
@@ -280,7 +280,7 @@ export default function AnnouncementManagement() {
         </div>
         <Button
           onClick={openCreateDialog}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white"
+          className="bg-amber-600 hover:bg-amber-700 text-white"
         >
           <Plus className="h-4 w-4 mr-2" />
           Buat Pengumuman
@@ -336,7 +336,7 @@ export default function AnnouncementManagement() {
       {/* Announcements List */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
         </div>
       ) : announcements.length > 0 ? (
         <div className="space-y-4">
@@ -549,7 +549,7 @@ export default function AnnouncementManagement() {
             <Button
               onClick={handleSave}
               disabled={saving}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-amber-600 hover:bg-amber-700 text-white"
             >
               {saving && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
               {editingAnnouncement ? 'Simpan Perubahan' : 'Buat Pengumuman'}

@@ -150,7 +150,7 @@ export default function AdminDashboard() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
+        <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
       </div>
     )
   }
@@ -191,8 +191,8 @@ export default function AdminDashboard() {
       title: 'Total Permohonan',
       value: totalRequests,
       icon: ClipboardList,
-      color: 'text-emerald-600',
-      bgColor: 'bg-emerald-50',
+      color: 'text-amber-600',
+      bgColor: 'bg-amber-50',
     },
     {
       title: 'Diajukan',
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
         </div>
         <Button
           onClick={() => navigate('admin-requests')}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white"
+          className="bg-amber-600 hover:bg-amber-700 text-white"
         >
           <BarChart3 className="h-4 w-4 mr-2" />
           Kelola Permohonan
@@ -437,7 +437,7 @@ export default function AdminDashboard() {
               variant="outline"
               size="sm"
               onClick={() => navigate('admin-requests')}
-              className="text-emerald-600 border-emerald-200 hover:bg-emerald-50"
+              className="text-amber-600 border-amber-200 hover:bg-amber-50"
             >
               Lihat Semua
             </Button>
@@ -498,7 +498,7 @@ export default function AdminDashboard() {
                           onClick={() =>
                             navigate('request-detail', { id: req.id })
                           }
-                          className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50"
+                          className="text-amber-600 hover:text-amber-700 hover:bg-amber-50"
                         >
                           <Eye className="h-4 w-4" />
                         </Button>

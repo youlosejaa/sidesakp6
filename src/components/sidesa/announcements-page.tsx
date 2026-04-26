@@ -95,7 +95,7 @@ export function AnnouncementsPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="mx-auto h-14 w-14 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+          <div className="mx-auto h-14 w-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl flex items-center justify-center mb-4 shadow-md">
             <Bell className="h-7 w-7 text-white" />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Pengumuman</h1>
@@ -110,17 +110,17 @@ export function AnnouncementsPage() {
           onValueChange={setActiveCategory}
           className="mb-8"
         >
-          <TabsList className="bg-green-50">
-            <TabsTrigger value="all" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+          <TabsList className="bg-amber-50">
+            <TabsTrigger value="all" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
               Semua
             </TabsTrigger>
-            <TabsTrigger value="info" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+            <TabsTrigger value="info" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
               Info
             </TabsTrigger>
-            <TabsTrigger value="news" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+            <TabsTrigger value="news" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
               Berita
             </TabsTrigger>
-            <TabsTrigger value="announcement" className="data-[state=active]:bg-green-600 data-[state=active]:text-white">
+            <TabsTrigger value="announcement" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
               Pengumuman
             </TabsTrigger>
           </TabsList>
@@ -141,7 +141,7 @@ export function AnnouncementsPage() {
               {announcements.map((ann) => (
                 <Card
                   key={ann.id}
-                  className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-green-50"
+                  className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer border-amber-100 bg-gradient-to-b from-white to-amber-50/20"
                   onClick={() =>
                     navigate("announcement-detail", { id: ann.id })
                   }
@@ -167,7 +167,7 @@ export function AnnouncementsPage() {
                           year: "numeric",
                         })}
                       </span>
-                      <span className="text-green-600 text-sm font-medium flex items-center gap-1">
+                      <span className="text-amber-600 text-sm font-medium flex items-center gap-1">
                         Baca
                         <ArrowRight className="h-3 w-3" />
                       </span>
@@ -185,7 +185,7 @@ export function AnnouncementsPage() {
                   size="sm"
                   disabled={pagination.page <= 1}
                   onClick={() => handlePageChange(pagination.page - 1)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -210,8 +210,8 @@ export function AnnouncementsPage() {
                             size="sm"
                             className={
                               p === pagination.page
-                                ? "bg-green-600 hover:bg-green-700 text-white"
-                                : "border-green-200"
+                                ? "bg-amber-600 hover:bg-amber-700 text-white"
+                                : "border-amber-200"
                             }
                             onClick={() => handlePageChange(p)}
                           >
@@ -226,7 +226,7 @@ export function AnnouncementsPage() {
                   size="sm"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => handlePageChange(pagination.page + 1)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>

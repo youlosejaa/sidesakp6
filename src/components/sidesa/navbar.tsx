@@ -4,6 +4,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useAppStore } from "@/lib/store";
 import type { Page } from "@/lib/store";
 import { Button } from "@/components/ui/button";
+import { BatikBorderStrip } from "@/components/sidesa/batik-patterns";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -82,7 +83,7 @@ export function Navbar() {
   const getRoleBadge = (role: string) => {
     if (role === "admin") {
       return (
-        <Badge className="bg-green-600 text-white text-xs hover:bg-green-700">
+        <Badge className="bg-amber-600 text-white text-xs hover:bg-amber-700">
           <ShieldCheck className="h-3 w-3 mr-1" />
           Admin
         </Badge>
@@ -96,7 +97,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-green-100 shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -104,12 +105,12 @@ export function Navbar() {
             onClick={() => navigate("home")}
             className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
-            <div className="h-9 w-9 bg-green-600 rounded-lg flex items-center justify-center">
+            <div className="h-9 w-9 bg-gradient-to-br from-amber-600 to-amber-700 rounded-lg flex items-center justify-center shadow-sm">
               <Landmark className="h-5 w-5 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-bold text-green-700 leading-tight">SIDESA</span>
-              <span className="text-[10px] text-green-600 leading-tight hidden sm:block">
+              <span className="text-lg font-bold text-amber-700 leading-tight">SIDESA</span>
+              <span className="text-[10px] text-green-700 leading-tight hidden sm:block">
                 Kel. Kampung 6
               </span>
             </div>
@@ -124,8 +125,8 @@ export function Navbar() {
                 size="sm"
                 className={
                   isActive(link.page)
-                    ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "text-gray-600 hover:text-green-700 hover:bg-green-50"
+                    ? "bg-amber-600 hover:bg-amber-700 text-white"
+                    : "text-gray-600 hover:text-amber-700 hover:bg-amber-50"
                 }
                 onClick={() => navigate(link.page)}
               >
@@ -141,8 +142,8 @@ export function Navbar() {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="flex items-center gap-2 px-2">
-                    <Avatar className="h-8 w-8 bg-green-100">
-                      <AvatarFallback className="bg-green-600 text-white text-xs">
+                    <Avatar className="h-8 w-8 bg-amber-100">
+                      <AvatarFallback className="bg-amber-600 text-white text-xs">
                         {getUserInitials(session.user.name || "U")}
                       </AvatarFallback>
                     </Avatar>
@@ -187,14 +188,14 @@ export function Navbar() {
                   variant="ghost"
                   size="sm"
                   onClick={() => navigate("login")}
-                  className="text-green-700 hover:text-green-800 hover:bg-green-50"
+                  className="text-amber-700 hover:text-amber-800 hover:bg-amber-50"
                 >
                   Masuk
                 </Button>
                 <Button
                   size="sm"
                   onClick={() => navigate("register")}
-                  className="bg-green-600 hover:bg-green-700 text-white"
+                  className="bg-amber-600 hover:bg-amber-700 text-white"
                 >
                   Daftar
                 </Button>
@@ -211,7 +212,7 @@ export function Navbar() {
               <SheetContent side="right" className="w-72">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2">
-                    <div className="h-8 w-8 bg-green-600 rounded-lg flex items-center justify-center">
+                    <div className="h-8 w-8 bg-gradient-to-br from-amber-600 to-amber-700 rounded-lg flex items-center justify-center">
                       <Landmark className="h-4 w-4 text-white" />
                     </div>
                     SIDESA
@@ -225,8 +226,8 @@ export function Navbar() {
                         variant={isActive(link.page) ? "default" : "ghost"}
                         className={
                           isActive(link.page)
-                            ? "bg-green-600 hover:bg-green-700 text-white justify-start"
-                            : "text-gray-600 hover:text-green-700 hover:bg-green-50 justify-start"
+                            ? "bg-amber-600 hover:bg-amber-700 text-white justify-start"
+                            : "text-gray-600 hover:text-amber-700 hover:bg-amber-50 justify-start"
                         }
                         onClick={() => navigate(link.page)}
                       >
@@ -242,7 +243,7 @@ export function Navbar() {
                       <SheetClose asChild>
                         <Button
                           variant="outline"
-                          className="border-green-600 text-green-700 hover:bg-green-50"
+                          className="border-amber-600 text-amber-700 hover:bg-amber-50"
                           onClick={() => navigate("login")}
                         >
                           Masuk
@@ -250,7 +251,7 @@ export function Navbar() {
                       </SheetClose>
                       <SheetClose asChild>
                         <Button
-                          className="bg-green-600 hover:bg-green-700 text-white"
+                          className="bg-amber-600 hover:bg-amber-700 text-white"
                           onClick={() => navigate("register")}
                         >
                           Daftar
@@ -285,6 +286,8 @@ export function Navbar() {
           </div>
         </div>
       </div>
+      {/* Batik accent strip at bottom of navbar */}
+      <BatikBorderStrip color="amber" className="opacity-40" />
     </header>
   );
 }

@@ -187,7 +187,7 @@ export function AdminRequestsPage() {
               placeholder="Cari permohonan..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 border-green-200 focus:border-green-500 focus:ring-green-500"
+              className="pl-9 border-amber-200 focus:border-amber-500 focus:ring-amber-500"
             />
           </div>
           <div className="flex flex-wrap gap-2">
@@ -198,8 +198,8 @@ export function AdminRequestsPage() {
                 size="sm"
                 className={
                   statusFilter === f.value
-                    ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "border-green-200 text-gray-600"
+                    ? "bg-amber-600 hover:bg-amber-700 text-white"
+                    : "border-amber-200 text-gray-600"
                 }
                 onClick={() => setStatusFilter(f.value)}
               >
@@ -212,7 +212,7 @@ export function AdminRequestsPage() {
         {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+            <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
           </div>
         ) : requests.length > 0 ? (
           <>
@@ -226,10 +226,10 @@ export function AdminRequestsPage() {
                     r.serviceType.name.toLowerCase().includes(search.toLowerCase())
                 )
                 .map((req) => (
-                  <Card key={req.id} className="border-green-50">
+                  <Card key={req.id} className="border-amber-50">
                     <CardContent className="p-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600 shrink-0">
+                        <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 shrink-0">
                           <FileText className="h-5 w-5" />
                         </div>
                         <div>
@@ -257,7 +257,7 @@ export function AdminRequestsPage() {
                             onClick={() =>
                               navigate("request-detail", { id: req.id })
                             }
-                            className="text-green-600 hover:bg-green-50"
+                            className="text-amber-600 hover:bg-amber-50"
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
@@ -342,7 +342,7 @@ export function AdminRequestsPage() {
                                   <Button
                                     onClick={handleUpdateStatus}
                                     disabled={!newStatus || updating || (newStatus === "rejected" && !rejectionReason)}
-                                    className="w-full bg-green-600 hover:bg-green-700 text-white"
+                                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
                                   >
                                     {updating ? (
                                       <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -368,7 +368,7 @@ export function AdminRequestsPage() {
                   size="sm"
                   disabled={pagination.page <= 1}
                   onClick={() => fetchRequests(pagination.page - 1, statusFilter)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </Button>
@@ -380,7 +380,7 @@ export function AdminRequestsPage() {
                   size="sm"
                   disabled={pagination.page >= pagination.totalPages}
                   onClick={() => fetchRequests(pagination.page + 1, statusFilter)}
-                  className="border-green-200"
+                  className="border-amber-200"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </Button>

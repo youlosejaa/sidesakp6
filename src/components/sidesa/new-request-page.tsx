@@ -101,7 +101,7 @@ export function NewRequestPage() {
   if (success) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center py-12 px-4">
-        <Card className="w-full max-w-md border-green-100">
+        <Card className="w-full max-w-md border-amber-100">
           <CardContent className="p-8 text-center">
             <div className="mx-auto h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
               <CheckCircle className="h-8 w-8 text-green-600" />
@@ -115,14 +115,14 @@ export function NewRequestPage() {
             <div className="flex flex-col gap-2">
               <Button
                 onClick={() => navigate("request-detail", { id: createdId })}
-                className="bg-green-600 hover:bg-green-700 text-white"
+                className="bg-amber-600 hover:bg-amber-700 text-white"
               >
                 Lihat Detail Permohonan
               </Button>
               <Button
                 variant="outline"
                 onClick={() => navigate("my-requests")}
-                className="border-green-200 text-green-700"
+                className="border-amber-200 text-amber-700"
               >
                 Lihat Semua Permohonan
               </Button>
@@ -139,16 +139,16 @@ export function NewRequestPage() {
         <Button
           variant="ghost"
           onClick={() => navigate("my-requests")}
-          className="mb-6 text-gray-600 hover:text-green-700 hover:bg-green-50"
+          className="mb-6 text-gray-600 hover:text-amber-700 hover:bg-amber-50"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Kembali
         </Button>
 
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardHeader>
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+              <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                 <PlusCircle className="h-5 w-5" />
               </div>
               <div>
@@ -172,7 +172,7 @@ export function NewRequestPage() {
               <div className="space-y-2">
                 <Label>Jenis Layanan *</Label>
                 <Select value={selectedType} onValueChange={setSelectedType}>
-                  <SelectTrigger className="border-green-200 focus:border-green-500 focus:ring-green-500">
+                  <SelectTrigger className="border-amber-200 focus:border-amber-500 focus:ring-amber-500">
                     <SelectValue placeholder="Pilih jenis layanan" />
                   </SelectTrigger>
                   <SelectContent>
@@ -211,7 +211,7 @@ export function NewRequestPage() {
                     setFormData((prev) => ({ ...prev, name: e.target.value }))
                   }
                   placeholder="Nama sesuai KTP"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
 
@@ -227,7 +227,7 @@ export function NewRequestPage() {
                   }
                   placeholder="16 digit NIK"
                   maxLength={16}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
 
@@ -240,7 +240,7 @@ export function NewRequestPage() {
                   }
                   placeholder="Alamat lengkap"
                   rows={3}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
 
@@ -251,13 +251,13 @@ export function NewRequestPage() {
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Catatan atau keterangan tambahan (opsional)"
                   rows={3}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+                className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold"
                 disabled={loading || fetchingTypes}
               >
                 {loading ? (

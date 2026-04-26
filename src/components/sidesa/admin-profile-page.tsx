@@ -151,7 +151,7 @@ export function AdminProfilePage() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+        <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
       </div>
     );
   }
@@ -161,7 +161,7 @@ export function AdminProfilePage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+          <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
             <Settings className="h-5 w-5" />
           </div>
           <div>
@@ -172,7 +172,7 @@ export function AdminProfilePage() {
           </div>
         </div>
 
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardContent className="p-6 space-y-6">
             {error && (
               <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
@@ -198,7 +198,7 @@ export function AdminProfilePage() {
                   value={form.villageName}
                   onChange={(e) => setForm({ ...form, villageName: e.target.value })}
                   placeholder="Nama kelurahan"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-2">
@@ -207,7 +207,7 @@ export function AdminProfilePage() {
                   value={form.district}
                   onChange={(e) => setForm({ ...form, district: e.target.value })}
                   placeholder="Nama kecamatan"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-2">
@@ -216,7 +216,7 @@ export function AdminProfilePage() {
                   value={form.regency}
                   onChange={(e) => setForm({ ...form, regency: e.target.value })}
                   placeholder="Nama kabupaten/kota"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-2">
@@ -225,7 +225,7 @@ export function AdminProfilePage() {
                   value={form.province}
                   onChange={(e) => setForm({ ...form, province: e.target.value })}
                   placeholder="Nama provinsi"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ export function AdminProfilePage() {
                   value={form.headName}
                   onChange={(e) => setForm({ ...form, headName: e.target.value })}
                   placeholder="Nama kepala kelurahan"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-2">
@@ -250,7 +250,7 @@ export function AdminProfilePage() {
                   value={form.headNip}
                   onChange={(e) => setForm({ ...form, headNip: e.target.value })}
                   placeholder="NIP kepala kelurahan"
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -267,7 +267,7 @@ export function AdminProfilePage() {
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   placeholder="Alamat lengkap"
                   rows={2}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-4">
@@ -277,7 +277,7 @@ export function AdminProfilePage() {
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="Nomor telepon"
-                    className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                    className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                   />
                 </div>
                 <div className="space-y-2">
@@ -287,7 +287,7 @@ export function AdminProfilePage() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="Email kelurahan"
-                    className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                    className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export function AdminProfilePage() {
                   onChange={(e) => setForm({ ...form, vision: e.target.value })}
                   placeholder="Visi kelurahan"
                   rows={3}
-                  className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                  className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-2">
@@ -316,7 +316,7 @@ export function AdminProfilePage() {
                     variant="ghost"
                     size="sm"
                     onClick={addMission}
-                    className="text-green-600 hover:text-green-700 hover:bg-green-50 h-7 text-xs"
+                    className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 h-7 text-xs"
                   >
                     <PlusCircle className="h-3.5 w-3.5 mr-1" />
                     Tambah Misi
@@ -325,14 +325,14 @@ export function AdminProfilePage() {
                 <div className="space-y-2">
                   {missions.map((mission, idx) => (
                     <div key={idx} className="flex items-start gap-2">
-                      <span className="bg-green-100 text-green-700 text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-2">
+                      <span className="bg-amber-100 text-amber-700 text-xs font-semibold w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-2">
                         {idx + 1}
                       </span>
                       <Input
                         value={mission}
                         onChange={(e) => updateMission(idx, e.target.value)}
                         placeholder={`Misi ke-${idx + 1}`}
-                        className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                        className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                       />
                       {missions.length > 1 && (
                         <Button
@@ -361,14 +361,14 @@ export function AdminProfilePage() {
                 onChange={(e) => setForm({ ...form, history: e.target.value })}
                 placeholder="Sejarah kelurahan"
                 rows={4}
-                className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
               />
             </div>
 
             <Button
               onClick={handleSave}
               disabled={saving}
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+              className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold"
             >
               {saving ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />

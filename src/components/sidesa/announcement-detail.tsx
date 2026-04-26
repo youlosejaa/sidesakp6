@@ -34,7 +34,7 @@ const categoryLabels: Record<string, string> = {
 const categoryColors: Record<string, string> = {
   info: "bg-blue-100 text-blue-700",
   news: "bg-amber-100 text-amber-700",
-  announcement: "bg-green-100 text-green-700",
+  announcement: "bg-amber-100 text-amber-700",
 };
 
 export function AnnouncementDetail() {
@@ -69,7 +69,7 @@ export function AnnouncementDetail() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+        <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
       </div>
     );
   }
@@ -77,14 +77,14 @@ export function AnnouncementDetail() {
   if (error || !announcement) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Card className="max-w-md border-green-100">
+        <Card className="max-w-md border-amber-100">
           <CardContent className="p-8 text-center">
             <Bell className="h-12 w-12 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500 mb-4">{error || "Pengumuman tidak ditemukan"}</p>
             <Button
               onClick={() => navigate("announcements")}
               variant="outline"
-              className="border-green-200 text-green-700"
+              className="border-amber-200 text-amber-700"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Kembali ke Pengumuman
@@ -102,13 +102,13 @@ export function AnnouncementDetail() {
         <Button
           variant="ghost"
           onClick={() => navigate("announcements")}
-          className="mb-6 text-gray-600 hover:text-green-700 hover:bg-green-50"
+          className="mb-6 text-gray-600 hover:text-amber-700 hover:bg-amber-50"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Kembali ke Pengumuman
         </Button>
 
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardContent className="p-6 md:p-8">
             {/* Category & Date */}
             <div className="flex items-center gap-3 mb-4">

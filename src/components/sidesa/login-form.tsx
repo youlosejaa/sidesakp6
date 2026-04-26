@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { BatikBorderStrip } from "@/components/sidesa/batik-patterns";
 import { Landmark, Loader2, AlertCircle } from "lucide-react";
 
 export function LoginForm() {
@@ -47,9 +48,10 @@ export function LoginForm() {
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center py-12 px-4">
-      <Card className="w-full max-w-md border-green-100">
+      <Card className="w-full max-w-md border-amber-200 shadow-sm overflow-hidden">
+        <BatikBorderStrip color="amber" className="opacity-40" />
         <CardHeader className="text-center">
-          <div className="mx-auto h-14 w-14 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+          <div className="mx-auto h-14 w-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl flex items-center justify-center mb-4 shadow-md">
             <Landmark className="h-7 w-7 text-white" />
           </div>
           <CardTitle className="text-2xl font-bold text-gray-900">Masuk</CardTitle>
@@ -76,7 +78,7 @@ export function LoginForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 disabled={loading}
-                className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
               />
             </div>
 
@@ -90,13 +92,13 @@ export function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 disabled={loading}
-                className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
               />
             </div>
 
             <Button
               type="submit"
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+              className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold"
               disabled={loading}
             >
               {loading ? (
@@ -114,7 +116,7 @@ export function LoginForm() {
               <button
                 type="button"
                 onClick={() => navigate("register")}
-                className="text-green-600 hover:text-green-700 font-medium hover:underline"
+                className="text-amber-600 hover:text-amber-700 font-medium hover:underline"
               >
                 Daftar di sini
               </button>

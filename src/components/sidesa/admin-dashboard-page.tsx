@@ -95,7 +95,7 @@ export function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
-        <Loader2 className="h-8 w-8 text-green-600 animate-spin" />
+        <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
       </div>
     );
   }
@@ -144,11 +144,11 @@ export function AdminDashboardPage() {
         {/* Quick Actions */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <Card
-            className="border-green-200 cursor-pointer hover:shadow-md transition-shadow"
+            className="border-amber-200 cursor-pointer hover:shadow-md transition-shadow"
             onClick={() => navigate("admin-requests")}
           >
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-12 w-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+              <div className="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
                 <FileText className="h-6 w-6" />
               </div>
               <div>
@@ -261,14 +261,14 @@ export function AdminDashboardPage() {
 
         {/* Quick Stats Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <Card className="border-green-100">
+          <Card className="border-amber-100">
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="h-14 w-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+              <div className="h-14 w-14 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600">
                 <TrendingUp className="h-7 w-7" />
               </div>
               <div>
                 <p className="text-sm text-gray-500">Tingkat Penyelesaian</p>
-                <p className="text-3xl font-bold text-green-700">{completionRate}%</p>
+                <p className="text-3xl font-bold text-amber-700">{completionRate}%</p>
                 <p className="text-xs text-gray-400">
                   {stats?.statusMap?.completed || 0} selesai + {stats?.statusMap?.collected || 0} diambil dari {stats?.totalRequests || 0} total
                 </p>
@@ -294,10 +294,10 @@ export function AdminDashboardPage() {
         {/* Charts Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {/* Bar Chart - Monthly Statistics */}
-          <Card className="lg:col-span-2 border-green-100">
+          <Card className="lg:col-span-2 border-amber-100">
             <CardHeader>
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
-                <BarChart3 className="h-5 w-5 text-green-600" />
+                <BarChart3 className="h-5 w-5 text-amber-600" />
                 Statistik Bulanan
               </CardTitle>
             </CardHeader>
@@ -336,10 +336,10 @@ export function AdminDashboardPage() {
           </Card>
 
           {/* Pie Chart - Service Type Distribution */}
-          <Card className="border-green-100">
+          <Card className="border-amber-100">
             <CardHeader>
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
-                <PieChartIcon className="h-5 w-5 text-green-600" />
+                <PieChartIcon className="h-5 w-5 text-amber-600" />
                 Distribusi Layanan
               </CardTitle>
             </CardHeader>
@@ -396,14 +396,14 @@ export function AdminDashboardPage() {
         </div>
 
         {/* Recent Activity */}
-        <Card className="border-green-100">
+        <Card className="border-amber-100">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-lg font-semibold">Aktivitas Terbaru</CardTitle>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate("admin-requests")}
-              className="text-green-600"
+              className="text-amber-600"
             >
               Lihat Semua
               <ArrowRight className="h-4 w-4 ml-1" />
@@ -415,10 +415,10 @@ export function AdminDashboardPage() {
                 {stats.recentActivity.map((activity) => (
                   <div
                     key={activity.id}
-                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-green-50 transition-colors"
+                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-amber-50 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                      <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600">
                         <FileText className="h-5 w-5" />
                       </div>
                       <div>

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { BatikBorderStrip } from "@/components/sidesa/batik-patterns";
 import { Landmark, Loader2, AlertCircle, CheckCircle } from "lucide-react";
 
 export function RegisterForm() {
@@ -110,10 +111,11 @@ export function RegisterForm() {
   if (success) {
     return (
       <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center py-12 px-4">
-        <Card className="w-full max-w-md border-green-100">
+        <Card className="w-full max-w-md border-amber-200 shadow-sm overflow-hidden">
+          <BatikBorderStrip color="amber" className="opacity-40" />
           <CardContent className="p-8 text-center">
-            <div className="mx-auto h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+            <div className="mx-auto h-16 w-16 bg-amber-100 rounded-full flex items-center justify-center mb-4">
+              <CheckCircle className="h-8 w-8 text-amber-600" />
             </div>
             <h2 className="text-xl font-bold text-gray-900 mb-2">
               Pendaftaran Berhasil!
@@ -124,7 +126,7 @@ export function RegisterForm() {
             </p>
             <Button
               onClick={() => navigate("login")}
-              className="bg-green-600 hover:bg-green-700 text-white font-semibold"
+              className="bg-amber-600 hover:bg-amber-700 text-white font-semibold"
             >
               Masuk Sekarang
             </Button>
@@ -136,9 +138,10 @@ export function RegisterForm() {
 
   return (
     <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center py-12 px-4">
-      <Card className="w-full max-w-md border-green-100">
+      <Card className="w-full max-w-md border-amber-200 shadow-sm overflow-hidden">
+        <BatikBorderStrip color="amber" className="opacity-40" />
         <CardHeader className="text-center">
-          <div className="mx-auto h-14 w-14 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+          <div className="mx-auto h-14 w-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-xl flex items-center justify-center mb-4 shadow-md">
             <Landmark className="h-7 w-7 text-white" />
           </div>
           <CardTitle className="text-2xl font-bold text-gray-900">Daftar Akun</CardTitle>
@@ -168,7 +171,7 @@ export function RegisterForm() {
                 className={
                   errors.name
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-green-200 focus:border-green-500 focus:ring-green-500"
+                    : "border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 }
               />
               {errors.name && (
@@ -193,7 +196,7 @@ export function RegisterForm() {
                 className={
                   errors.nik
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-green-200 focus:border-green-500 focus:ring-green-500"
+                    : "border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 }
               />
               {errors.nik && (
@@ -218,7 +221,7 @@ export function RegisterForm() {
                 className={
                   errors.email
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-green-200 focus:border-green-500 focus:ring-green-500"
+                    : "border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 }
               />
               {errors.email && (
@@ -235,7 +238,7 @@ export function RegisterForm() {
                 value={form.phone}
                 onChange={(e) => updateForm("phone", e.target.value)}
                 disabled={loading}
-                className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
               />
             </div>
 
@@ -248,7 +251,7 @@ export function RegisterForm() {
                 onChange={(e) => updateForm("address", e.target.value)}
                 disabled={loading}
                 rows={3}
-                className="border-green-200 focus:border-green-500 focus:ring-green-500"
+                className="border-amber-200 focus:border-amber-500 focus:ring-amber-500"
               />
             </div>
 
@@ -266,7 +269,7 @@ export function RegisterForm() {
                 className={
                   errors.password
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-green-200 focus:border-green-500 focus:ring-green-500"
+                    : "border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 }
               />
               {errors.password && (
@@ -288,7 +291,7 @@ export function RegisterForm() {
                 className={
                   errors.confirmPassword
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500"
-                    : "border-green-200 focus:border-green-500 focus:ring-green-500"
+                    : "border-amber-200 focus:border-amber-500 focus:ring-amber-500"
                 }
               />
               {errors.confirmPassword && (
@@ -298,7 +301,7 @@ export function RegisterForm() {
 
             <Button
               type="submit"
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold"
+              className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold"
               disabled={loading}
             >
               {loading ? (
@@ -316,7 +319,7 @@ export function RegisterForm() {
               <button
                 type="button"
                 onClick={() => navigate("login")}
-                className="text-green-600 hover:text-green-700 font-medium hover:underline"
+                className="text-amber-600 hover:text-amber-700 font-medium hover:underline"
               >
                 Masuk di sini
               </button>
