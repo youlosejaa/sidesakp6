@@ -52,7 +52,15 @@ export async function GET(request: NextRequest) {
             select: { id: true, name: true, email: true, nik: true, phone: true },
           },
           serviceType: true,
-          _count: { select: { documents: true } },
+          documents: {
+            select: {
+              id: true,
+              originalName: true,
+              fileType: true,
+              fileName: true,
+              fileSize: true,
+            },
+          },
         },
         orderBy: { createdAt: "desc" },
         skip,

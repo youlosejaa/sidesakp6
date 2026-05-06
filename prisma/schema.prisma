@@ -16,6 +16,7 @@ datasource db {
 // dan Profil Desa/Kelurahan
 // ============================================
 
+
 model User {
   id            String   @id @default(cuid())
   name          String
@@ -61,7 +62,7 @@ model ServiceRequest {
   status          String   @default("submitted") // submitted, verified, rejected, in_process, completed, collected
   rejectionReason String?
   notes           String?
-  formData        String   // JSON string with form field values
+  formData        String // JSON string with form field values
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 

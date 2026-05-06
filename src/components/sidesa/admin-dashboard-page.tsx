@@ -19,19 +19,8 @@ import {
   BarChart3,
   PieChartIcon,
   Settings,
+  AlertCircle,
 } from "lucide-react";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Legend,
-} from "recharts";
 
 interface AdminStats {
   totalRequests: number;
@@ -70,19 +59,173 @@ interface AdminStats {
 
 const CHART_COLORS = ["#059669", "#0d9488", "#0891b2", "#d97706", "#ea580c", "#dc2626", "#7c3aed", "#2563eb"];
 
+const defaultStatusMap: Record<string, number> = {
+  submitted: 0,
+  verified: 0,
+  rejected: 0,
+  in_process: 0,
+  completed: 0,
+  collected: 0,
+};
+
+// ============ CSS BAR CHART ============
+function CssBarChart({ data }: { data: Array<{ month: string; total: number; completed: number; submitted: number; in_process: number; rejected: number }> }) {
+  const hasAnyData = data.some((d) => d.total > 0);
+  if (data.length === 0 || !hasAnyData) {
+    return (
+      <div className="h-[260px] flex items-center justify-center text-gray-400">
+        <div className="text-center">
+          <BarChart3 className="h-12 w-12 mx-auto mb-2 opacity-50" />
+          <p className="text-sm">Belum ada data statistik bulanan</p>
+        </div>
+      </div>
+    );
+  }
+
+  const maxTotal = Math.max(...data.map((d) => d.total), 1);
+
+  return (
+    <div className="space-y-3">
+      {/* Legend */}
+      <div className="flex flex-wrap gap-3 text-xs">
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" /> Selesai</span>
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-amber-600" /> Diproses</span>
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-amber-400" /> Diajukan</span>
+        <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-sm bg-red-600" /> Ditolak</span>
+      </div>
+
+      {/* Bars */}
+      <div className="flex items-end gap-2 h-[220px]">
+        {data.map((item, idx) => {
+          const totalH = (item.total / maxTotal) * 100;
+          const completedH = (item.completed / maxTotal) * 100;
+          const inProcessH = (item.in_process / maxTotal) * 100;
+          const submittedH = (item.submitted / maxTotal) * 100;
+          const rejectedH = (item.rejected / maxTotal) * 100;
+
+          return (
+            <div key={idx} className="flex-1 flex flex-col items-center gap-1 min-w-0">
+              <span className="text-[10px] font-semibold text-gray-700">{item.total}</span>
+              <div className="w-full relative" style={{ height: "200px" }}>
+                <div className="absolute bottom-0 w-full flex flex-col-reverse rounded-t-sm overflow-hidden" style={{ height: `${Math.max(totalH, 2)}%` }}>
+                  <div style={{ height: `${item.total > 0 ? (completedH / totalH) * 100 : 0}%` }} className="bg-emerald-600 w-full" />
+                  <div style={{ height: `${item.total > 0 ? (inProcessH / totalH) * 100 : 0}%` }} className="bg-amber-600 w-full" />
+                  <div style={{ height: `${item.total > 0 ? (submittedH / totalH) * 100 : 0}%` }} className="bg-amber-400 w-full" />
+                  <div style={{ height: `${item.total > 0 ? (rejectedH / totalH) * 100 : 0}%` }} className="bg-red-600 w-full" />
+                </div>
+              </div>
+              <span className="text-[10px] text-gray-500 truncate w-full text-center">{item.month.substring(0, 3)}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ============ CSS DONUT CHART ============
+function CssDonutChart({ data }: { data: Array<{ name: string; fullName: string; value: number; color: string }> }) {
+  if (data.length === 0) {
+    return (
+      <div className="h-[260px] flex items-center justify-center text-gray-400">
+        <div className="text-center">
+          <PieChartIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
+          <p className="text-sm">Belum ada data distribusi layanan</p>
+        </div>
+      </div>
+    );
+  }
+
+  const total = data.reduce((sum, d) => sum + d.value, 0);
+
+  // Build segments with cumulative percentages using reduce (no mutation)
+  const segments = data.reduce<Array<{
+    name: string; fullName: string; value: number; color: string; percent: number; startPercent: number;
+  }>>((acc, item, idx) => {
+    const percent = total > 0 ? (item.value / total) * 100 : 0;
+    const startPercent = acc.length > 0 ? acc[idx - 1].startPercent + acc[idx - 1].percent : 0;
+    acc.push({ ...item, percent, startPercent });
+    return acc;
+  }, []);
+
+  // SVG donut using stroke-dasharray
+  const radius = 60;
+  const circumference = 2 * Math.PI * radius;
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="relative">
+        <svg width="160" height="160" viewBox="0 0 160 160">
+          {/* Background circle */}
+          <circle cx="80" cy="80" r={radius} fill="none" stroke="#f3f4f6" strokeWidth="24" />
+          {/* Segments */}
+          {segments.map((seg, idx) => {
+            const dashLength = (seg.percent / 100) * circumference;
+            const dashOffset = -(seg.startPercent / 100) * circumference;
+            return (
+              <circle
+                key={idx}
+                cx="80"
+                cy="80"
+                r={radius}
+                fill="none"
+                stroke={seg.color}
+                strokeWidth="24"
+                strokeDasharray={`${dashLength} ${circumference - dashLength}`}
+                strokeDashoffset={dashOffset}
+                strokeLinecap="butt"
+                transform="rotate(-90 80 80)"
+                className="transition-all duration-500"
+              />
+            );
+          })}
+        </svg>
+        {/* Center text */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-2xl font-bold text-gray-900">{total}</span>
+          <span className="text-[10px] text-gray-500">Total</span>
+        </div>
+      </div>
+      {/* Legend */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 w-full">
+        {segments.map((seg, idx) => (
+          <div key={idx} className="flex items-center gap-1.5 text-xs">
+            <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: seg.color }} />
+            <span className="text-gray-600 truncate">{seg.fullName}</span>
+            <span className="text-gray-400 font-medium ml-auto">{seg.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function AdminDashboardPage() {
   const { data: session } = useSession();
   const { navigate } = useAppStore();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const fetchStats = useCallback(async () => {
+const fetchStats = useCallback(async () => {
+    setLoading(true);
+    setError("");
     try {
       const res = await fetch("/api/dashboard/stats");
+      console.log("[AdminDashboard] Fetch stats response:", res.status);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
       const data = await res.json();
-      if (data.success) setStats(data.data);
-    } catch {
-      // silent fail
+      console.log("[AdminDashboard] Stats data:", data);
+      if (data.success) {
+        setStats(data.data);
+      } else {
+        setError(data.error || "Gagal memuat statistik");
+      }
+    } catch (err) {
+      console.error("[AdminDashboard] Fetch error:", err);
+      setError("Terjadi kesalahan jaringan");
     } finally {
       setLoading(false);
     }
@@ -100,32 +243,56 @@ export function AdminDashboardPage() {
     );
   }
 
-  const completionRate = stats?.totalRequests
+  if (error) {
+    return (
+      <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center">
+        <Card className="max-w-md border-amber-100">
+          <CardContent className="p-8 text-center">
+            <AlertCircle className="h-12 w-12 text-red-300 mx-auto mb-4" />
+            <p className="text-gray-500 mb-4">{error}</p>
+            <Button
+              onClick={fetchStats}
+              className="bg-amber-600 hover:bg-amber-700 text-white"
+            >
+              Coba Lagi
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const statusMap = stats?.statusMap || defaultStatusMap;
+  const totalRequests = stats?.totalRequests || 0;
+
+  const completionRate = totalRequests
     ? Math.round(
-        ((stats.statusMap.completed + stats.statusMap.collected) /
-          stats.totalRequests) *
-          100
+        ((statusMap.completed + statusMap.collected) / totalRequests) * 100
       )
     : 0;
 
-  const rejectionRate = stats?.totalRequests
-    ? Math.round((stats.statusMap.rejected / stats.totalRequests) * 100)
+  const rejectionRate = totalRequests
+    ? Math.round((statusMap.rejected / totalRequests) * 100)
     : 0;
 
-  // Get last 6 months for bar chart
-  const barChartData = stats?.monthlyStats
-    ? stats.monthlyStats
-        .filter((m) => m.total > 0)
-        .slice(-6)
+// Get last 6 months for bar chart
+  const barChartData = Array.isArray(stats?.monthlyStats)
+    ? stats!.monthlyStats.slice(-6)
     : [];
 
   // Pie chart data
-  const pieChartData = stats?.serviceTypeBreakdown
-    ? stats.serviceTypeBreakdown.map((st) => ({
+  const pieChartData = Array.isArray(stats?.serviceTypeBreakdown)
+    ? stats.serviceTypeBreakdown.map((st, idx) => ({
         name: st.code,
         fullName: st.name,
         value: st.count,
+        color: CHART_COLORS[idx % CHART_COLORS.length],
       }))
+    : [];
+
+  // Recent activity
+  const recentActivity = Array.isArray(stats?.recentActivity)
+    ? stats.recentActivity
     : [];
 
   return (
@@ -153,7 +320,7 @@ export function AdminDashboardPage() {
               </div>
               <div className="min-w-0">
                 <h3 className="font-semibold text-gray-900 text-xs md:text-sm lg:text-base leading-tight">Kelola Permohonan</h3>
-                <p className="text-xs text-gray-500">{stats?.totalRequests || 0} permohonan</p>
+                <p className="text-xs text-gray-500">{totalRequests} permohonan</p>
               </div>
             </CardContent>
           </Card>
@@ -207,7 +374,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <Clock className="h-5 w-5 text-amber-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-amber-700">
-                {stats?.statusMap?.submitted || 0}
+                {statusMap.submitted || 0}
               </p>
               <p className="text-xs text-gray-500">Diajukan</p>
             </CardContent>
@@ -216,7 +383,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <CheckCircle className="h-5 w-5 text-blue-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-blue-700">
-                {stats?.statusMap?.verified || 0}
+                {statusMap.verified || 0}
               </p>
               <p className="text-xs text-gray-500">Diverifikasi</p>
             </CardContent>
@@ -225,7 +392,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <TrendingUp className="h-5 w-5 text-orange-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-orange-700">
-                {stats?.statusMap?.in_process || 0}
+                {statusMap.in_process || 0}
               </p>
               <p className="text-xs text-gray-500">Diproses</p>
             </CardContent>
@@ -234,7 +401,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <CheckCircle className="h-5 w-5 text-green-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-green-700">
-                {stats?.statusMap?.completed || 0}
+                {statusMap.completed || 0}
               </p>
               <p className="text-xs text-gray-500">Selesai</p>
             </CardContent>
@@ -243,7 +410,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <FileText className="h-5 w-5 text-emerald-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-emerald-700">
-                {stats?.statusMap?.collected || 0}
+                {statusMap.collected || 0}
               </p>
               <p className="text-xs text-gray-500">Diambil</p>
             </CardContent>
@@ -252,7 +419,7 @@ export function AdminDashboardPage() {
             <CardContent className="p-4 text-center">
               <XCircle className="h-5 w-5 text-red-600 mx-auto mb-2" />
               <p className="text-2xl font-bold text-red-700">
-                {stats?.statusMap?.rejected || 0}
+                {statusMap.rejected || 0}
               </p>
               <p className="text-xs text-gray-500">Ditolak</p>
             </CardContent>
@@ -270,7 +437,7 @@ export function AdminDashboardPage() {
                 <p className="text-sm text-gray-500">Tingkat Penyelesaian</p>
                 <p className="text-3xl font-bold text-amber-700">{completionRate}%</p>
                 <p className="text-xs text-gray-400">
-                  {stats?.statusMap?.completed || 0} selesai + {stats?.statusMap?.collected || 0} diambil dari {stats?.totalRequests || 0} total
+                  {statusMap.completed || 0} selesai + {statusMap.collected || 0} diambil dari {totalRequests} total
                 </p>
               </div>
             </CardContent>
@@ -284,7 +451,7 @@ export function AdminDashboardPage() {
                 <p className="text-sm text-gray-500">Tingkat Penolakan</p>
                 <p className="text-3xl font-bold text-red-700">{rejectionRate}%</p>
                 <p className="text-xs text-gray-400">
-                  {stats?.statusMap?.rejected || 0} ditolak dari {stats?.totalRequests || 0} total
+                  {statusMap.rejected || 0} ditolak dari {totalRequests} total
                 </p>
               </div>
             </CardContent>
@@ -302,40 +469,11 @@ export function AdminDashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {barChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={barChartData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                    <XAxis
-                      dataKey="month"
-                      tick={{ fontSize: 12 }}
-                      tickFormatter={(value: string) => value.substring(0, 3)}
-                    />
-                    <YAxis tick={{ fontSize: 12 }} allowDecimals={false} />
-                    <Tooltip
-                      contentStyle={{
-                        borderRadius: "8px",
-                        border: "1px solid #e5e7eb",
-                        boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                      }}
-                    />
-                    <Bar dataKey="completed" name="Selesai" fill="#059669" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="in_process" name="Diproses" fill="#d97706" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="submitted" name="Diajukan" fill="#f59e0b" radius={[2, 2, 0, 0]} />
-                    <Bar dataKey="rejected" name="Ditolak" fill="#dc2626" radius={[2, 2, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="h-[300px] flex items-center justify-center text-gray-400">
-                  <div className="text-center">
-                    <BarChart3 className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                    <p>Belum ada data statistik bulanan</p>
-                  </div>
-                </div>
-              )}
+              <CssBarChart data={barChartData} />
             </CardContent>
           </Card>
 
-          {/* Pie Chart - Service Type Distribution */}
+          {/* Donut Chart - Service Type Distribution */}
           <Card className="border-amber-100">
             <CardHeader>
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
@@ -344,53 +482,7 @@ export function AdminDashboardPage() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {pieChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={300}>
-                  <PieChart>
-                    <Pie
-                      data={pieChartData}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={60}
-                      outerRadius={100}
-                      paddingAngle={3}
-                      dataKey="value"
-                    >
-                      {pieChartData.map((_, index) => (
-                        <Cell
-                          key={`cell-${index}`}
-                          fill={CHART_COLORS[index % CHART_COLORS.length]}
-                        />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      formatter={(value: number, name: string) => {
-                        const item = pieChartData.find((p) => p.name === name);
-                        return [`${value} permohonan`, item?.fullName || name];
-                      }}
-                      contentStyle={{
-                        borderRadius: "8px",
-                        border: "1px solid #e5e7eb",
-                        boxShadow: "0 4px 6px -1px rgba(0,0,0,0.1)",
-                      }}
-                    />
-                    <Legend
-                      formatter={(value: string) => {
-                        const item = pieChartData.find((p) => p.name === value);
-                        return item?.fullName || value;
-                      }}
-                      wrapperStyle={{ fontSize: "11px" }}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              ) : (
-                <div className="h-[300px] flex items-center justify-center text-gray-400">
-                  <div className="text-center">
-                    <PieChartIcon className="h-12 w-12 mx-auto mb-2 opacity-50" />
-                    <p>Belum ada data distribusi layanan</p>
-                  </div>
-                </div>
-              )}
+              <CssDonutChart data={pieChartData} />
             </CardContent>
           </Card>
         </div>
@@ -410,9 +502,9 @@ export function AdminDashboardPage() {
             </Button>
           </CardHeader>
           <CardContent>
-            {stats?.recentActivity && stats.recentActivity.length > 0 ? (
+            {recentActivity.length > 0 ? (
               <div className="space-y-3">
-                {stats.recentActivity.map((activity) => (
+                {recentActivity.map((activity) => (
                   <div
                     key={activity.id}
                     className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-amber-50 transition-colors"
@@ -426,7 +518,7 @@ export function AdminDashboardPage() {
                           {activity.serviceRequest.serviceType.name}
                         </p>
                         <p className="text-xs text-gray-500">
-                          {activity.serviceRequest.requestId} &middot;{" "}
+                          {activity.serviceRequest.requestId} ·{" "}
                           {activity.serviceRequest.user.name}
                         </p>
                       </div>
@@ -439,15 +531,17 @@ export function AdminDashboardPage() {
                           year: "numeric",
                         })}
                       </span>
-                      <StatusBadge status={activity.toStatus} showIcon={false} />
+<StatusBadge status={activity.toStatus as "submitted" | "verified" | "in_process" | "completed" | "rejected" | "collected"} showIcon={false} />
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-center py-8 text-gray-500">
-                Belum ada aktivitas
-              </p>
+              <div className="text-center py-8">
+                <Clock className="h-10 w-10 text-gray-300 mx-auto mb-3" />
+                <p className="text-gray-500 text-sm">Belum ada aktivitas</p>
+                <p className="text-gray-400 text-xs mt-1">Aktivitas akan muncul saat ada perubahan status permohonan</p>
+              </div>
             )}
           </CardContent>
         </Card>

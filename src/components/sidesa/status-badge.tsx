@@ -4,73 +4,64 @@ import { Badge } from "@/components/ui/badge";
 import {
   Clock,
   CheckCircle2,
-  XCircle,
-  AlertCircle,
   Loader2,
-  FileCheck,
+  FileCheck2,
   PackageCheck,
+  XCircle,
 } from "lucide-react";
 
-type Status =
-  | "submitted"
-  | "verified"
-  | "rejected"
-  | "in_process"
-  | "completed"
-  | "collected";
-
-const statusConfig: Record<
-  Status,
-  { label: string; color: string; icon: React.ReactNode }
-> = {
+const statusConfig = {
   submitted: {
     label: "Diajukan",
-    color: "bg-amber-100 text-amber-700 hover:bg-amber-100",
-    icon: <Clock className="h-3 w-3" />,
+    color: "bg-amber-100 text-amber-800 border-amber-200",
+    icon: Clock,
   },
   verified: {
-    label: "Diverifikasi",
-    color: "bg-blue-100 text-blue-700 hover:bg-blue-100",
-    icon: <CheckCircle2 className="h-3 w-3" />,
+    label: "Terverifikasi",
+    color: "bg-blue-100 text-blue-800 border-blue-200",
+    icon: CheckCircle2,
   },
-  rejected: {
-    label: "Ditolak",
-    color: "bg-red-100 text-red-700 hover:bg-red-100",
-    icon: <XCircle className="h-3 w-3" />,
-  },
-  in_process: {
+  "in_process": {
     label: "Diproses",
-    color: "bg-orange-100 text-orange-700 hover:bg-orange-100",
-    icon: <AlertCircle className="h-3 w-3" />,
+    color: "bg-orange-100 text-orange-800 border-orange-200",
+    icon: Loader2,
   },
   completed: {
     label: "Selesai",
-    color: "bg-green-100 text-green-700 hover:bg-green-100",
-    icon: <FileCheck className="h-3 w-3" />,
+    color: "bg-green-100 text-green-800 border-green-200",
+    icon: FileCheck2,
   },
   collected: {
     label: "Diambil",
-    color: "bg-emerald-100 text-emerald-700 hover:bg-emerald-100",
-    icon: <PackageCheck className="h-3 w-3" />,
+    color: "bg-emerald-100 text-emerald-800 border-emerald-200",
+    icon: PackageCheck,
   },
-};
+  rejected: {
+    label: "Ditolak",
+    color: "bg-red-100 text-red-800 border-red-200",
+    icon: XCircle,
+  },
+} as const;
 
 interface StatusBadgeProps {
-  status: string;
+  status: keyof typeof statusConfig;
   showIcon?: boolean;
+  className?: string;
 }
 
-export function StatusBadge({ status, showIcon = true }: StatusBadgeProps) {
-  const config = statusConfig[status as Status] || {
-    label: status,
-    color: "bg-gray-100 text-gray-700",
-    icon: <Loader2 className="h-3 w-3" />,
-  };
+export function StatusBadge({ status, showIcon = true, className = "" }: StatusBadgeProps) {
+  const config = statusConfig[status];
+  if (!config) {
+    return <Badge variant="secondary" className="bg-gray-100 text-gray-800">Unknown</Badge>;
+  }
 
+  const Icon = config.icon;
+  
   return (
-    <Badge className={`${config.color} font-medium gap-1`}>
-      {showIcon && config.icon}
+    <Badge className={`font-medium ${config.color} ${className}`}>
+      {showIcon && <Icon className="h-3 w-3 mr-1 shrink-0" />}
       {config.label}
     </Badge>
   );
 }
+

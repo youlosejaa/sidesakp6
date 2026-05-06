@@ -4,7 +4,6 @@ import { useEffect, useState, useCallback } from "react";
 import { useAppStore } from "@/lib/store";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { StatusBadge } from "@/components/sidesa/status-badge";
 import {
   FileText,
@@ -13,8 +12,17 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
+  Download,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+
+interface Document {
+  id: string;
+  originalName: string;
+  fileType: string;
+  fileName: string;
+  fileSize: number;
+}
 
 interface ServiceRequest {
   id: string;
@@ -22,6 +30,7 @@ interface ServiceRequest {
   status: string;
   createdAt: string;
   serviceType: { name: string; code: string };
+  documents: Document[];
 }
 
 interface Pagination {
@@ -82,10 +91,18 @@ export function MyRequestsPage() {
     { value: "rejected", label: "Ditolak" },
   ];
 
+  const getResultDocuments = (req: ServiceRequest) => {
+    return req.documents.filter((doc) => doc.fileType === "result");
+  };
+
+  const handleDownloadSurat = (e: React.MouseEvent, docId: string) => {
+    e.stopPropagation();
+    window.open(`/api/documents/${docId}`, "_blank");
+  };
+
   return (
     <div className="py-8 md:py-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Permohonan Saya</h1>
@@ -102,7 +119,6 @@ export function MyRequestsPage() {
           </Button>
         </div>
 
-        {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -132,7 +148,6 @@ export function MyRequestsPage() {
           </div>
         </div>
 
-        {/* Content */}
         {loading ? (
           <div className="flex items-center justify-center py-16">
             <Loader2 className="h-8 w-8 text-amber-600 animate-spin" />
@@ -147,40 +162,57 @@ export function MyRequestsPage() {
                     r.requestId.toLowerCase().includes(search.toLowerCase()) ||
                     r.serviceType.name.toLowerCase().includes(search.toLowerCase())
                 )
-                .map((req) => (
-                  <Card
-                    key={req.id}
-                    className="border-amber-50 hover:shadow-md transition-shadow cursor-pointer"
-                    onClick={() => navigate("request-detail", { id: req.id })}
-                  >
-                    <CardContent className="p-4 flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 shrink-0">
-                          <FileText className="h-5 w-5" />
+                .map((req) => {
+                  const resultDocs = getResultDocuments(req);
+                  const canDownload =
+                    (req.status === "completed" || req.status === "collected") &&
+                    resultDocs.length > 0;
+
+                  return (
+                    <Card
+                      key={req.id}
+                      className="border-amber-50 hover:shadow-md transition-shadow cursor-pointer"
+                      onClick={() => navigate("request-detail", { id: req.id })}
+                    >
+                      <CardContent className="p-4 flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="h-10 w-10 bg-amber-100 rounded-lg flex items-center justify-center text-amber-600 shrink-0">
+                            <FileText className="h-5 w-5" />
+                          </div>
+                          <div>
+                            <p className="font-medium text-gray-900 text-sm">
+                              {req.serviceType.name}
+                            </p>
+                            <p className="text-xs text-gray-500">{req.requestId}</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-medium text-gray-900 text-sm">
-                            {req.serviceType.name}
-                          </p>
-                          <p className="text-xs text-gray-500">{req.requestId}</p>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs text-gray-400 hidden sm:block">
+                            {new Date(req.createdAt).toLocaleDateString("id-ID", {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                            })}
+                          </span>
+                          <StatusBadge status={req.status} showIcon={false} />
+                          {canDownload && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 h-8 text-xs gap-1"
+                              onClick={(e) => handleDownloadSurat(e, resultDocs[0].id)}
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              <span className="hidden sm:inline">Unduh Surat</span>
+                            </Button>
+                          )}
                         </div>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="text-xs text-gray-400 hidden sm:block">
-                          {new Date(req.createdAt).toLocaleDateString("id-ID", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </span>
-                        <StatusBadge status={req.status} showIcon={false} />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                      </CardContent>
+                    </Card>
+                  );
+                })}
             </div>
 
-            {/* Pagination */}
             {pagination.totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mt-8">
                 <Button

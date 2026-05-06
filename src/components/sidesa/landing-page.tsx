@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useAppStore } from "@/lib/store";
 import { useSession } from "next-auth/react";
+import { useVillageProfile } from "@/lib/village-profile-context";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -52,18 +53,7 @@ interface Announcement {
   author: { id: string; name: string };
 }
 
-interface VillageProfile {
-  villageName: string;
-  district: string;
-  regency: string;
-  province: string;
-  vision: string | null;
-  mission: string | null;
-  address: string | null;
-  phone: string | null;
-  email: string | null;
-  headName: string | null;
-}
+
 
 interface DashboardStats {
   totalRequests: number;
@@ -113,7 +103,7 @@ export function LandingPage() {
   const { data: session } = useSession();
   const [serviceTypes, setServiceTypes] = useState<ServiceType[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [villageProfile, setVillageProfile] = useState<VillageProfile | null>(null);
+  const { villageProfile } = useVillageProfile();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [statsVisible, setStatsVisible] = useState(false);
 
@@ -137,20 +127,13 @@ export function LandingPage() {
     }
   }, []);
 
-  const fetchVillageProfile = useCallback(async () => {
-    try {
-      const res = await fetch("/api/village-profile");
-      const data = await res.json();
-      if (data.success && data.data) setVillageProfile(data.data);
-    } catch {
-      // silent fail
-    }
-  }, []);
+
 
   const fetchStats = useCallback(async () => {
     try {
-      const res = await fetch("/api/dashboard/stats");
+      const res = await fetch("/api/dashboard/stats", { cache: "no-store" });
       const data = await res.json();
+      console.log("[LandingPage Stats] Response:", data);
       if (data.success) {
         setStats(data.data);
         setStatsVisible(true);
@@ -167,7 +150,6 @@ export function LandingPage() {
       await Promise.all([
         fetchServiceTypes(),
         fetchAnnouncements(),
-        fetchVillageProfile(),
         fetchStats(),
       ]);
       if (cancelled) return;
@@ -175,7 +157,7 @@ export function LandingPage() {
 
     loadAll();
     return () => { cancelled = true; };
-  }, [fetchServiceTypes, fetchAnnouncements, fetchVillageProfile, fetchStats]);
+  }, [fetchServiceTypes, fetchAnnouncements, fetchStats]);
 
   const getCategoryLabel = (cat: string) => {
     const map: Record<string, string> = {
@@ -305,7 +287,11 @@ export function LandingPage() {
                     className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-amber-100 cursor-pointer bg-gradient-to-b from-white to-amber-50/30"
                     onClick={() => {
                       if (session?.user) {
-                        navigate("new-request");
+                        if ((session.user as { role: string }).role === "admin") {
+                          navigate("admin-dashboard");
+                        } else {
+                          navigate("new-request");
+                        }
                       } else {
                         navigate("login");
                       }
@@ -342,7 +328,11 @@ export function LandingPage() {
                     className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-amber-100 cursor-pointer bg-gradient-to-b from-white to-amber-50/30"
                     onClick={() => {
                       if (session?.user) {
-                        navigate("new-request");
+                        if ((session.user as { role: string }).role === "admin") {
+                          navigate("admin-dashboard");
+                        } else {
+                          navigate("new-request");
+                        }
                       } else {
                         navigate("login");
                       }

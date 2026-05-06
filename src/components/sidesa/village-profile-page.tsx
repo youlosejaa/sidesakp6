@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { useVillageProfile } from "@/lib/village-profile-context";
 import {
   BatikDivider,
   BatikBorderStrip,
-  BatikCorner,
-  BatikKawungPattern,
+
 } from "@/components/sidesa/batik-patterns";
 import {
   Landmark,
@@ -23,45 +22,10 @@ import {
   User,
 } from "lucide-react";
 
-interface VillageProfileData {
-  id: string;
-  villageName: string;
-  district: string;
-  regency: string;
-  province: string;
-  vision: string | null;
-  mission: string | null;
-  history: string | null;
-  organizationChart: string | null;
-  address: string | null;
-  phone: string | null;
-  email: string | null;
-  headName: string | null;
-  headNip: string | null;
-  logo: string | null;
-}
+
 
 export function VillageProfilePage() {
-  const [profile, setProfile] = useState<VillageProfileData | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchProfile = useCallback(async () => {
-    try {
-      const res = await fetch("/api/village-profile");
-      const data = await res.json();
-      if (data.success && data.data) {
-        setProfile(data.data);
-      }
-    } catch {
-      // silent fail
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
+  const { villageProfile: profile, loading } = useVillageProfile();
 
   const missionItems = profile?.mission
     ? (() => {

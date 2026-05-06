@@ -3,6 +3,7 @@
 import { useSession, signOut } from "next-auth/react";
 import { useAppStore } from "@/lib/store";
 import type { Page } from "@/lib/store";
+import { useVillageProfile } from "@/lib/village-profile-context";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -20,12 +21,11 @@ import {
   FileText,
   Users,
   Bell,
+  BookOpen,
   Settings,
-  Home,
   Landmark,
   LogOut,
   Menu,
-  ChevronLeft,
   ShieldCheck,
 } from "lucide-react";
 
@@ -37,19 +37,16 @@ const adminNavItems: {
 }[] = [
   { label: "Dashboard", page: "admin-dashboard", icon: <LayoutDashboard className="h-4 w-4" />, group: "Menu Utama" },
   { label: "Kelola Permohonan", page: "admin-requests", icon: <FileText className="h-4 w-4" />, group: "Menu Utama" },
+{ label: "Kelola Jenis Surat", page: "admin-service-types", icon: <BookOpen className="h-4 w-4" />, group: "Menu Utama" },
   { label: "Kelola Pengguna", page: "admin-users", icon: <Users className="h-4 w-4" />, group: "Menu Utama" },
   { label: "Kelola Pengumuman", page: "admin-announcements", icon: <Bell className="h-4 w-4" />, group: "Menu Utama" },
   { label: "Profil Kelurahan", page: "admin-profile", icon: <Settings className="h-4 w-4" />, group: "Pengaturan" },
 ];
 
-const publicNavItems: { label: string; page: Page; icon: React.ReactNode }[] = [
-  { label: "Beranda", page: "home", icon: <Home className="h-4 w-4" /> },
-  { label: "Profil Desa", page: "profile", icon: <Landmark className="h-4 w-4" /> },
-];
-
 export function AdminSidebar() {
   const { data: session } = useSession();
   const { currentPage, navigate, sidebarOpen, setSidebarOpen } = useAppStore();
+  const { villageProfile } = useVillageProfile();
 
   const getUserInitials = (name: string) => {
     return name
@@ -81,7 +78,7 @@ export function AdminSidebar() {
           <div className="flex flex-col min-w-0">
             <span className="text-base font-bold text-amber-700 leading-tight">SIDESA</span>
             <span className="text-[10px] text-green-700 leading-tight truncate">
-              Kel. Kampung 6
+              {villageProfile?.villageName || "Kel. Kampung 6"}
             </span>
           </div>
         </div>
@@ -128,31 +125,7 @@ export function AdminSidebar() {
           </div>
         ))}
 
-        {/* Public Links */}
-        <div className="pt-2">
-          <p className="px-2 py-2 text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
-            Halaman Publik
-          </p>
-          {publicNavItems.map((item) => (
-            <Button
-              key={item.page}
-              variant={isActive(item.page) ? "default" : "ghost"}
-              size="sm"
-              className={
-                isActive(item.page)
-                  ? "bg-amber-600 hover:bg-amber-700 text-white w-full justify-start mb-0.5"
-                  : "text-gray-500 hover:text-amber-700 hover:bg-amber-50 w-full justify-start mb-0.5"
-              }
-              onClick={() => {
-                navigate(item.page);
-                setSidebarOpen(false);
-              }}
-            >
-              {item.icon}
-              <span className="ml-2 text-sm">{item.label}</span>
-            </Button>
-          ))}
-        </div>
+
       </nav>
 
       {/* User Info / Logout */}

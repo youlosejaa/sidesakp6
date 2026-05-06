@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useVillageProfile } from "@/lib/village-profile-context";
 import {
   Settings,
   Loader2,
@@ -33,6 +34,7 @@ interface VillageProfileData {
 }
 
 export function AdminProfilePage() {
+  const { refetch: refetchVillageProfile } = useVillageProfile();
   const [form, setForm] = useState({
     villageName: "",
     district: "",
@@ -138,6 +140,8 @@ export function AdminProfilePage() {
       const data = await res.json();
       if (data.success) {
         setSuccess(true);
+        // Refresh village profile in context so all connected components update
+        refetchVillageProfile();
       } else {
         setError(data.error || "Gagal menyimpan profil");
       }

@@ -2,16 +2,29 @@
 
 import { useAppStore } from "@/lib/store";
 import type { Page } from "@/lib/store";
-import { BatikBorderStrip, BatikKawungPattern } from "@/components/sidesa/batik-patterns";
+import { useVillageProfile } from "@/lib/village-profile-context";
+import { BatikBorderStrip } from "@/components/sidesa/batik-patterns";
 import { Landmark, Phone, Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   const { navigate } = useAppStore();
+  const { villageProfile } = useVillageProfile();
 
   const footerLinks: { label: string; page: Page }[] = [
     { label: "Profil", page: "profile" },
     { label: "Pengumuman", page: "announcements" },
   ];
+
+  const displayName = villageProfile?.villageName || "Kelurahan Kampung 6";
+  const displayLocation = [
+    villageProfile?.district || "Kec. Tarakan Timur",
+    villageProfile?.regency || "Kota Tarakan",
+  ].filter(Boolean).join(", ");
+
+  const displayAddress = villageProfile?.address ||
+    `Jl. Yos Sudarso, ${displayLocation}, ${villageProfile?.province || "Kalimantan Utara"}`;
+  const displayPhone = villageProfile?.phone || "(0551) 123-456";
+  const displayEmail = villageProfile?.email || "kelurahan.kampung6@tarakankota.go.id";
 
   return (
     <footer className="bg-gradient-to-b from-green-800 to-green-900 text-white mt-auto relative">
@@ -28,12 +41,12 @@ export function Footer() {
               </div>
               <div>
                 <h3 className="text-lg font-bold">SIDESA</h3>
-                <p className="text-amber-300 text-xs">Kelurahan Kampung 6 Kota Tarakan</p>
+                <p className="text-amber-300 text-xs">{displayName}</p>
               </div>
             </div>
             <p className="text-green-200 text-sm">
-              Sistem Informasi Pelayanan Administrasi dan Profil Kelurahan
-              Kampung 6 Kota Tarakan. Melayani masyarakat dengan teknologi digital.
+              Sistem Informasi Pelayanan Administrasi dan Profil{" "}
+              {displayName}. Melayani masyarakat dengan teknologi digital.
             </p>
           </div>
 
@@ -68,15 +81,15 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-green-200">
               <li className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 mt-0.5 shrink-0 text-amber-400" />
-                <span>Jl. Yos Sudarso, Kec. Tarakan Timur, Kota Tarakan, Kalimantan Utara</span>
+                <span className="break-words">{displayAddress}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-amber-400" />
-                <span>(0551) 123-456</span>
+                <span className="break-all">{displayPhone}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-amber-400" />
-                <span>kelurahan.kampung6@tarakankota.go.id</span>
+                <span className="break-all text-xs sm:text-sm">{displayEmail}</span>
               </li>
             </ul>
           </div>
@@ -85,7 +98,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-8 pt-6 border-t border-green-700/60 text-center">
           <div className="flex items-center justify-center gap-2 text-sm text-green-300">
-            <span>&copy; 2025 Kelurahan Kampung 6 Kota Tarakan.</span>
+            <span>&copy; 2025 {displayName} Kota Tarakan.</span>
           </div>
           <p className="text-xs text-green-400/60 mt-1">Hak cipta dilindungi undang-undang.</p>
         </div>

@@ -15,6 +15,7 @@ export type Page =
   | "admin-requests"
   | "admin-users"
   | "admin-announcements"
+  | "admin-service-types"
   | "admin-profile";
 
 interface AppStore {

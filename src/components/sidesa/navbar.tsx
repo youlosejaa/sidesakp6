@@ -3,6 +3,7 @@
 import { useSession, signOut } from "next-auth/react";
 import { useAppStore } from "@/lib/store";
 import type { Page } from "@/lib/store";
+import { useVillageProfile } from "@/lib/village-profile-context";
 import { Button } from "@/components/ui/button";
 import { BatikBorderStrip } from "@/components/sidesa/batik-patterns";
 import {
@@ -41,6 +42,7 @@ import {
 export function Navbar() {
   const { data: session } = useSession();
   const { currentPage, navigate, sidebarOpen, setSidebarOpen } = useAppStore();
+  const { villageProfile } = useVillageProfile();
 
   const isAdmin = session?.user?.role === "admin";
   const isLoggedIn = !!session?.user;
@@ -115,7 +117,7 @@ export function Navbar() {
             <div className="flex flex-col">
               <span className="text-lg font-bold text-amber-700 leading-tight">SIDESA</span>
               <span className="text-[10px] text-green-700 leading-tight hidden sm:block">
-                Kel. Kampung 6
+                {villageProfile?.villageName ? `Kel. ${villageProfile.villageName.replace("Kelurahan ", "")}` : "Kel. Kampung 6"}
               </span>
             </div>
           </button>

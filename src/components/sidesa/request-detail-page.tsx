@@ -18,10 +18,12 @@ import {
   FileCheck,
 } from "lucide-react";
 
+type RequestStatus = "completed" | "collected" | "rejected" | "submitted" | "verified" | "in_process";
+
 interface StatusLog {
   id: string;
-  fromStatus: string | null;
-  toStatus: string;
+  fromStatus: RequestStatus | null;
+  toStatus: RequestStatus;
   notes: string | null;
   createdAt: string;
 }
@@ -30,7 +32,7 @@ interface ServiceRequestDetail {
   id: string;
   requestId: string;
   documentNumber: string | null;
-  status: string;
+  status: RequestStatus;
   rejectionReason: string | null;
   notes: string | null;
   formData: string;
@@ -128,7 +130,9 @@ export function RequestDetailPage() {
     );
   }
 
-  const formDataObj = parseFormData(request.formData);
+const formDataObj = parseFormData(request.formData);
+  const resultDocuments = request.documents.filter((d) => d.fileType === "result");
+  const canDownload = (request.status === "completed" || request.status === "collected") && resultDocuments.length > 0;
 
   return (
     <div className="py-8 md:py-12">
@@ -163,6 +167,41 @@ export function RequestDetailPage() {
                   <span className="font-medium">Nomor Dokumen:</span>{" "}
                   {request.documentNumber}
                 </p>
+              </div>
+            )}
+
+            {/* Download Surat Banner */}
+            {canDownload && (
+              <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                      <FileCheck className="h-5 w-5 text-emerald-600" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-emerald-700">
+                        Surat telah selesai diproses
+                      </p>
+                      <p className="text-xs text-emerald-600">
+                        {resultDocuments.length} dokumen tersedia untuk diunduh
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    {resultDocuments.map((doc) => (
+                      <Button
+                        key={doc.id}
+                        variant="outline"
+                        size="sm"
+                        className="bg-emerald-600 text-white hover:bg-emerald-700 border-emerald-600 h-9 gap-1.5"
+                        onClick={() => window.open(`/api/documents/${doc.id}`, "_blank")}
+                      >
+                        <Download className="h-4 w-4" />
+                        Unduh Surat
+                      </Button>
+                    ))}
+                  </div>
+                </div>
               </div>
             )}
 

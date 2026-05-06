@@ -1,38 +1,23 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { getAuthSession } from "@/lib/auth";
 
 export async function GET() {
   try {
-    const session = await getAuthSession();
-    if (!session?.user) {
-      return NextResponse.json(
-        { success: false, error: "Unauthorized" },
-        { status: 401 }
-      );
-    }
+    // Total service requests (all)
+    const totalRequests = await db.serviceRequest.count();
 
-    const userId = (session.user as { id: string }).id;
-    const userRole = (session.user as { role: string }).role;
-
-    // Base filter: admin sees all, citizen sees own
-    const baseFilter = userRole === "admin"
-      ? {}
-      : { userId };
-
-    // Total requests
-    const totalRequests = await db.serviceRequest.count({
-      where: baseFilter,
+    // Total users with role "citizen"
+    const totalUsers = await db.user.count({
+      where: { role: "citizen" },
     });
 
-    // By status counts
+    // Status counts across all service requests
     const statusCounts = await db.serviceRequest.groupBy({
       by: ["status"],
-      where: baseFilter,
       _count: { status: true },
     });
 
-    const statusMap: Record<string, number> = {
+    const defaultStatusMap: Record<string, number> = {
       submitted: 0,
       verified: 0,
       rejected: 0,
@@ -41,78 +26,78 @@ export async function GET() {
       collected: 0,
     };
 
-    statusCounts.forEach((item) => {
-      statusMap[item.status] = item._count.status;
+    const statusMap = { ...defaultStatusMap };
+
+    if (Array.isArray(statusCounts)) {
+      statusCounts.forEach((item) => {
+        if (item.status in statusMap) {
+          statusMap[item.status] = item._count.status;
+        }
+      });
+    }
+
+    // Total published announcements
+    const totalAnnouncements = await db.announcement.count({
+      where: { isPublished: true },
     });
 
-    // Monthly statistics for the current year
-    const currentYear = new Date().getFullYear();
-    const startOfYear = new Date(currentYear, 0, 1);
-    const endOfYear = new Date(currentYear, 11, 31, 23, 59, 59);
-
-    const monthlyData = await db.serviceRequest.findMany({
-      where: {
-        ...baseFilter,
-        createdAt: {
-          gte: startOfYear,
-          lte: endOfYear,
-        },
-      },
+    // ============ MONTHLY STATS - Last 12 months ============
+    const now = new Date();
+    const allRequests = await db.serviceRequest.findMany({
       select: {
-        status: true,
         createdAt: true,
+        status: true,
       },
+      orderBy: { createdAt: "asc" },
     });
 
-    // Group by month
+    // Group by month - last 12 months
     const monthlyStats = Array.from({ length: 12 }, (_, i) => {
-      const monthData = monthlyData.filter(
-        (r) => r.createdAt.getMonth() === i
+      const monthDate = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
+      const year = monthDate.getFullYear();
+      const month = monthDate.getMonth();
+      const monthName = monthDate.toLocaleDateString("id-ID", { month: "long" });
+
+      const monthRequests = allRequests.filter(
+        (r) => r.createdAt.getFullYear() === year && r.createdAt.getMonth() === month
       );
+
       return {
-        month: new Date(currentYear, i).toLocaleString("id-ID", { month: "long" }),
+        month: monthName,
         monthIndex: i,
-        total: monthData.length,
-        submitted: monthData.filter((r) => r.status === "submitted").length,
-        verified: monthData.filter((r) => r.status === "verified").length,
-        in_process: monthData.filter((r) => r.status === "in_process").length,
-        completed: monthData.filter((r) => r.status === "completed").length,
-        rejected: monthData.filter((r) => r.status === "rejected").length,
-        collected: monthData.filter((r) => r.status === "collected").length,
+        total: monthRequests.length,
+        submitted: monthRequests.filter((r) => r.status === "submitted").length,
+        verified: monthRequests.filter((r) => r.status === "verified").length,
+        in_process: monthRequests.filter((r) => r.status === "in_process").length,
+        completed: monthRequests.filter((r) => r.status === "completed").length,
+        rejected: monthRequests.filter((r) => r.status === "rejected").length,
+        collected: monthRequests.filter((r) => r.status === "collected").length,
       };
     });
 
     // Service type breakdown
     const serviceTypeStats = await db.serviceRequest.groupBy({
       by: ["serviceTypeId"],
-      where: baseFilter,
       _count: { serviceTypeId: true },
     });
 
-    // Get service type names
-    const serviceTypeIds = serviceTypeStats.map((s) => s.serviceTypeId);
     const serviceTypes = await db.serviceType.findMany({
-      where: { id: { in: serviceTypeIds } },
       select: { id: true, name: true, code: true },
     });
 
-    const serviceTypeBreakdown = serviceTypeStats.map((stat) => {
-      const st = serviceTypes.find((s) => s.id === stat.serviceTypeId);
-      return {
-        serviceTypeId: stat.serviceTypeId,
-        name: st?.name || "Unknown",
-        code: st?.code || "Unknown",
-        count: stat._count.serviceTypeId,
-      };
-    });
+    const serviceTypeIdMap = new Map(
+      serviceTypes.map((st) => [st.id, { name: st.name, code: st.code }])
+    );
 
-    // Recent activity (last 10 status changes)
+    const serviceTypeBreakdown = serviceTypeStats.map((item) => ({
+      serviceTypeId: item.serviceTypeId,
+      name: serviceTypeIdMap.get(item.serviceTypeId)?.name || "Unknown",
+      code: serviceTypeIdMap.get(item.serviceTypeId)?.code || "???",
+      count: item._count.serviceTypeId,
+    }));
+
+    // Recent activity - last 10 status logs
     const recentActivity = await db.statusLog.findMany({
-      where: userRole === "admin"
-        ? {}
-        : {
-            serviceRequest: { userId },
-          },
       take: 10,
       orderBy: { createdAt: "desc" },
       include: {
@@ -126,32 +111,34 @@ export async function GET() {
       },
     });
 
-    // Total users (admin only)
-    const totalUsers = userRole === "admin"
-      ? await db.user.count()
-      : null;
-
-    // Total announcements
-    const totalAnnouncements = await db.announcement.count({
-      where: { isPublished: true },
-    });
+    const formattedActivity = recentActivity.map((log) => ({
+      id: log.id,
+      toStatus: log.toStatus,
+      notes: log.notes,
+      createdAt: log.createdAt.toISOString(),
+      serviceRequest: {
+        requestId: log.serviceRequest.requestId,
+        serviceType: log.serviceRequest.serviceType,
+        user: log.serviceRequest.user,
+      },
+    }));
 
     return NextResponse.json({
       success: true,
       data: {
         totalRequests,
+        totalUsers,
         statusMap,
+        totalAnnouncements,
         monthlyStats,
         serviceTypeBreakdown,
-        recentActivity,
-        totalUsers,
-        totalAnnouncements,
+        recentActivity: formattedActivity,
       },
     });
   } catch (error) {
     console.error("Dashboard stats error:", error);
     return NextResponse.json(
-      { success: false, error: "Terjadi kesalahan saat mengambil statistik" },
+      { success: false, error: "Failed to fetch dashboard statistics" },
       { status: 500 }
     );
   }
